@@ -1,4 +1,6 @@
 extends Area2D
+@onready var sonido_llave_2 = $SonidoLlave2
+@onready var sonido_llave_1 = $SonidoLlave1
 
 @export var num_tarjeta : int = 1
 var posiciones_x_tj2 = [-91.0, 116.0]
@@ -22,5 +24,11 @@ func _ready():
 func _on_body_entered(body):
 		if body is Jugador:
 			Globales.tarjetas += 1
-			#print (Globales.tarjetas)
+			if num_tarjeta == 1:
+				sonido_llave_1.play()
+			if num_tarjeta == 2:
+				sonido_llave_2.play()
+			if num_tarjeta == 3:
+				sonido_llave_2.play()
+				
 			queue_free()

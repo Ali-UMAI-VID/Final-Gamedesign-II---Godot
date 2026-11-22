@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c25ol5uqpv43"
+path="res://.godot/imported/Recoger llave 1.wav-07638e47a679aa887c97ed1cebc7ee55.sample"
+
+[deps]
+
+source_file="res://Componentes/Sonidos/Mapa/Recoger llave 1.wav"
+dest_files=["res://.godot/imported/Recoger llave 1.wav-07638e47a679aa887c97ed1cebc7ee55.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

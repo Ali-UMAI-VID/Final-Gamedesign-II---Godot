@@ -1,6 +1,7 @@
 extends Area2D
 
 var jugador_dentro: bool = false
+@onready var tecla_e = $TeclaE
 
 func _physics_process(delta):
 	if Globales.gana_oxigeno == false:
@@ -27,3 +28,13 @@ func _on_body_entered(body):
 func _on_body_exited(body):
 	if body is Jugador:
 		jugador_dentro = false
+
+
+func _on_area_tecla_body_entered(body):
+	if body is Jugador:
+		tecla_e.modulate.a = 1.0
+
+
+func _on_area_tecla_body_exited(body):
+	if body is Jugador:
+		tecla_e.modulate.a = 0.0

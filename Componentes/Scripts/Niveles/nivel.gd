@@ -1,10 +1,11 @@
 extends Node2D
 class_name nivel
 @export var enemigo: EnemigoIA
-@onready var collision_shape_2d = $CollisionShape2D
+
 @onready var jugador = $Jugador
 var timer_oxigeno: float = 3
 @onready var oxigeno = $Jugador/Interfaz/Oxigeno
+@onready var luz_animacion = $LuzAnimacion
 
 #puerta
 
@@ -18,13 +19,13 @@ var area_salida = false
 @onready var punto_enemigo_6 = $Punto_enemigo6
 @onready var punto_enemigo_7 = $Punto_enemigo7
 
-
-
 @onready var audio_motor = $AreaRuidoMotor/AudioMotor
 
-
-
 func _process(delta):
+	if Globales.vidas == 1:
+		luz_animacion.play("Luz")
+	else:
+		luz_animacion.stop()
 	if area_salida == true:
 		pass
 		#if Input.is_action_pressed("Accion"):
@@ -63,7 +64,7 @@ func _physics_process(delta):
 		Globales.ene_sigue_a = 1
 	
 	
-	if Globales.vidas <= 0:
+	if Globales.vidas <= 0 or Globales.timer == 0:
 		get_tree().change_scene_to_file("res://Componentes/Escenas/Niveles/perdiste.tscn")
 	if Globales.oxigeno <= 0:
 		get_tree().change_scene_to_file("res://Componentes/Escenas/Niveles/perdiste.tscn")
@@ -106,3 +107,8 @@ func _on_area_puerta_salida_area_exited(area):
 #func _on_area_ruido_motor_body_entered(body):
 	#if body is Jugador:
 		#audio_motor.play()
+
+
+func _on_area_muerte_salida_body_entered(body):
+	if body is EnemigoIA:
+		Globales.vidas = 0

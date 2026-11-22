@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://074w0frqhitl" path="res://Componentes/Scripts/Objetos/tarjeta.gd" id="1_6hfkt"]
 [ext_resource type="Texture2D" uid="uid://ras86jk8yycj" path="res://Componentes/Sprites/Objetos/Tarjetita.png" id="2_w3s05"]
 [ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="3_w3s05"]
+[ext_resource type="AudioStream" uid="uid://bhkdg2ls55gr" path="res://Componentes/Sonidos/Mapa/Recoger llave 2.wav" id="4_3aagv"]
+[ext_resource type="AudioStream" uid="uid://c25ol5uqpv43" path="res://Componentes/Sonidos/Mapa/Recoger llave 1.wav" id="5_4q6uw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vq16u"]
 size = Vector2(990.77856, 667.8257)
@@ -27,5 +29,12 @@ scale = Vector2(1.2276787, 0.82180536)
 color = Color(0, 0.0065922737, 1, 1)
 energy = 0.76
 texture = ExtResource("3_w3s05")
+
+[node name="SonidoLlave2" type="AudioStreamPlayer2D" parent="." unique_id=608023724]
+scale = Vector2(0.99999994, 0.99999994)
+stream = ExtResource("4_3aagv")
+
+[node name="SonidoLlave1" type="AudioStreamPlayer2D" parent="." unique_id=2130750814]
+stream = ExtResource("5_4q6uw")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

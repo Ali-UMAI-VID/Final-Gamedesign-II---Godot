@@ -3,16 +3,20 @@
 [ext_resource type="Script" uid="uid://cico6m1neo85c" path="res://Componentes/Scripts/Objetos/oxigeno.gd" id="1_cjhb3"]
 [ext_resource type="Texture2D" uid="uid://coa5xvwyo48hf" path="res://Componentes/Sprites/Objetos/Oxigenador.png" id="2_qpmj1"]
 [ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="3_qpmj1"]
+[ext_resource type="Texture2D" uid="uid://bhjodt7lvlg20" path="res://Componentes/Assets/Tileset/E de interactuar.png" id="4_tnnpn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vq16u"]
 radius = 98.76544
 height = 513.58026
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_vq16u"]
+radius = 175.29
+
 [node name="Oxigeno" type="Area2D" unique_id=346199778 groups=["Carga_oxigeno"]]
 scale = Vector2(0.28, 0.28)
 script = ExtResource("1_cjhb3")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1917157515]
+[node name="SpriteOxigeno" type="Sprite2D" parent="." unique_id=1917157515]
 position = Vector2(-1.5258789e-05, -1.5258789e-05)
 scale = Vector2(0.28, 0.28)
 texture = ExtResource("2_qpmj1")
@@ -28,5 +32,18 @@ color = Color(0.39607844, 0.76862746, 0.84313726, 1)
 energy = 0.76
 texture = ExtResource("3_qpmj1")
 
+[node name="AreaTecla" type="Area2D" parent="." unique_id=500016198]
+
+[node name="ColisionTecla" type="CollisionShape2D" parent="AreaTecla" unique_id=796515541]
+shape = SubResource("CircleShape2D_vq16u")
+
+[node name="TeclaE" type="Sprite2D" parent="." unique_id=788271400]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-9.094947e-13, -117.85715)
+scale = Vector2(0.2715947, 0.27159467)
+texture = ExtResource("4_tnnpn")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="body_entered" from="AreaTecla" to="." method="_on_area_tecla_body_entered"]
+[connection signal="body_exited" from="AreaTecla" to="." method="_on_area_tecla_body_exited"]

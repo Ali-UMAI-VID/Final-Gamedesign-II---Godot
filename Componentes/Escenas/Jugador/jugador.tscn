@@ -48,7 +48,6 @@ scale = Vector2(1.6099999, 1.6099999)
 sprite_frames = SubResource("SpriteFrames_vq16u")
 
 [node name="ColisionJugador" type="CollisionShape2D" parent="." unique_id=1480513506]
-visible = false
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_vpy8e")
 debug_color = Color(0.70196074, 0, 0.5688991, 0.41960785)
@@ -67,7 +66,6 @@ script = ExtResource("8_g56iy")
 script = ExtResource("5_oec6u")
 
 [node name="AreaJugador" type="Area2D" parent="." unique_id=1807662451]
-visible = false
 
 [node name="Colision_area" type="CollisionShape2D" parent="AreaJugador" unique_id=1153598267]
 position = Vector2(0, 1.2422359)
