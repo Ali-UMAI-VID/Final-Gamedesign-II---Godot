@@ -5,11 +5,16 @@ class_name EstadoCaminar
 @export var velocidad : float = 100
 
 func entrada():
-	maquina.jugador.movimiento_lateral_activado = true
+	pass
+	#maquina.jugador.movimiento_lateral_activado = true
 func _physics_process(delta):
+	if Globales.puede_moverse == true:
+		velocidad = 200
+	else: velocidad = 0
+
 	var direccion: int = 0
 	var escalera: int = 0
-	if maquina.jugador.movimiento_lateral_activado == true:
+	if Globales.puede_moverse == true:
 		if Input.is_action_pressed("Mov_izquierda"):
 			animacion_jugador.flip_h = true
 			direccion = -1

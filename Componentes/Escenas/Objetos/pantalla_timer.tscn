@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bhjodt7lvlg20" path="res://Componentes/Assets/Tileset/E de interactuar.png" id="6_upi6t"]
 [ext_resource type="FontFile" uid="uid://eralv4tmjkp1" path="res://Componentes/Assets/Interfaz/Tipografía/silkscreen/slkscr.ttf" id="8_jexlb"]
 [ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="8_wgbwv"]
+[ext_resource type="Texture2D" uid="uid://d0tpwwsi3kif4" path="res://Componentes/Assets/Tileset/Icono peligro.png" id="9_jexlb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cr64t"]
 atlas = ExtResource("1_kumpk")
@@ -3699,7 +3700,43 @@ texture = ExtResource("4_upi6t")
 sources/0 = SubResource("TileSetAtlasSource_1jbxi")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wgbwv"]
-radius = 113.50748
+radius = 72.81358
+
+[sub_resource type="Animation" id="Animation_jexlb"]
+resource_name = "Animacion_peligro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("IconoPeligro:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.050022475, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5, 0.6, 0.70000005, 0.8000001, 0.90000004, 0.94999415, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2ir54"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("IconoPeligro:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bw8wl"]
+_data = {
+&"Animacion_peligro": SubResource("Animation_jexlb"),
+&"RESET": SubResource("Animation_2ir54")
+}
 
 [node name="PantallaTimer" type="Node2D" unique_id=1970240435]
 position = Vector2(-447, 97)
@@ -3708,7 +3745,7 @@ script = ExtResource("1_upi6t")
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1328071533]
 position = Vector2(447, -97)
 scale = Vector2(0.5996094, 0.5996094)
-color = Color(0, 0.9411765, 0.16470589, 1)
+color = Color(0.08235294, 0.3137255, 0.12156863, 1)
 energy = 1.08
 texture = ExtResource("8_wgbwv")
 
@@ -3737,6 +3774,7 @@ tile_map_data = PackedByteArray("AAApAAYAAABMABgAAAAqAAcAAABPABkAAAAqAAgAAABPABk
 tile_set = SubResource("TileSet_0e48y")
 
 [node name="E36d7d0e590a54e935974Fce2918f339" type="Sprite2D" parent="." unique_id=427265986]
+visible = false
 position = Vector2(1921.5, 585)
 scale = Vector2(0.14861104, 0.06326885)
 texture = ExtResource("3_snrvp")
@@ -3747,7 +3785,6 @@ tile_map_data = PackedByteArray("AAB3AAIAAAAgABgAAAB3AAMAAAAgABkAAACGAAIAAAAmABg
 tile_set = SubResource("TileSet_h2fno")
 
 [node name="AreaTecla" type="Area2D" parent="." unique_id=1328792109]
-visible = false
 position = Vector2(447.35715, -96.98338)
 
 [node name="ColisionTecla" type="CollisionShape2D" parent="AreaTecla" unique_id=1463647800]
@@ -3777,4 +3814,13 @@ text = "60"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="IconoPeligro" type="Sprite2D" parent="." unique_id=228218437]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(447, -104)
+texture = ExtResource("9_jexlb")
+
+[node name="AnimacionPeligro" type="AnimationPlayer" parent="." unique_id=329499658]
+libraries/ = SubResource("AnimationLibrary_bw8wl")
+
 [connection signal="body_entered" from="AreaTecla" to="." method="_on_area_tecla_body_entered"]
+[connection signal="body_exited" from="AreaTecla" to="." method="_on_area_tecla_body_exited"]

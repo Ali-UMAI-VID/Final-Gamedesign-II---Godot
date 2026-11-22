@@ -2,8 +2,9 @@ extends Area2D
 @export var nro_punto: int = 0
 
 func _physics_process(delta):
-	if Globales.ene_sigue_a == nro_punto:
-		print(Globales.ene_sigue_a)
+	pass
+	#if Globales.ene_sigue_a == nro_punto:
+		#print(Globales.ene_sigue_a)
 
 
 func _on_area_entered(area):

@@ -6,10 +6,10 @@ extends Area2D
 var posiciones_x_tj2 = [-91.0, 116.0]
 var posiciones_y_tj2 = [401.0, 148.0]
 
-var posiciones_y_tj1 = [1058.0,148.0]
+var posiciones_y_tj1 = [787.0,148.0]
 var posiciones_x_tj1 = [612.0,1128.0]
 
-var posiciones_y_tj3 = [206.0, 461.0]
+var posiciones_y_tj3 = [662.0, 461.0]
 var posiciones_x_tj3 = [1699.0,1699.0]
 func _ready():
 	if num_tarjeta == 2:

@@ -9,8 +9,8 @@
 radius = 98.76544
 height = 513.58026
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_vq16u"]
-radius = 175.29
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hldon"]
+size = Vector2(57.142857, 142.85715)
 
 [node name="Oxigeno" type="Area2D" unique_id=346199778 groups=["Carga_oxigeno"]]
 scale = Vector2(0.28, 0.28)
@@ -35,7 +35,8 @@ texture = ExtResource("3_qpmj1")
 [node name="AreaTecla" type="Area2D" parent="." unique_id=500016198]
 
 [node name="ColisionTecla" type="CollisionShape2D" parent="AreaTecla" unique_id=796515541]
-shape = SubResource("CircleShape2D_vq16u")
+position = Vector2(-8.514949e-07, -2.1287374e-06)
+shape = SubResource("RectangleShape2D_hldon")
 
 [node name="TeclaE" type="Sprite2D" parent="." unique_id=788271400]
 modulate = Color(1, 1, 1, 0)

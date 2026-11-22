@@ -29,7 +29,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kedtw"]
-radius = 34.83815
+radius = 17.419075
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7llaj"]
 size = Vector2(1109.0144, 97.095375)

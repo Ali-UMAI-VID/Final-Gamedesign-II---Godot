@@ -1,9 +1,12 @@
 extends Node
 
 var puede_moverse: bool = true	#para que no se mueva dentro de las puertas
+
 var esta_corriendo : bool = false
 var oxigeno: float = 100
 var gana_oxigeno : bool = false
+var mostrando_mapa: bool = false
+var toca_pantalla: bool = false
 var vidas: int = 3
 var timer: float = 60
 #var direccion_enemigo: Vector2 = Vector2.UP

@@ -4,7 +4,10 @@ class_name nivel
 
 @onready var jugador = $Jugador
 var timer_oxigeno: float = 3
+
 @onready var oxigeno = $Jugador/Interfaz/Oxigeno
+
+
 @onready var luz_animacion = $LuzAnimacion
 
 #puerta
@@ -38,6 +41,9 @@ func _process(delta):
 	$Jugador/Interfaz.barra_vida.value = Globales.vidas * 33.33
 
 func _physics_process(delta):
+	if Globales.mostrando_mapa == true:
+		oxigeno.modulate.a = 0.0
+	else: oxigeno.modulate.a = 1.0
 
 	var punto_actual: Area2D
 
@@ -112,3 +118,7 @@ func _on_area_puerta_salida_area_exited(area):
 func _on_area_muerte_salida_body_entered(body):
 	if body is EnemigoIA:
 		Globales.vidas = 0
+
+func _on_area_fin_juego_body_entered(body):
+	if body is Jugador:
+		pass

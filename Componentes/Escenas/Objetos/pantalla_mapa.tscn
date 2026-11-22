@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cyk44ja6mrq1r"]
+
+[ext_resource type="Script" uid="uid://dj1mbyy5eds57" path="res://Componentes/Escenas/Objetos/pantalla_mapa.gd" id="1_jq1ni"]
+[ext_resource type="Texture2D" uid="uid://6otx7wbosttj" path="res://Componentes/Assets/Tileset/PantallaMapa.png" id="1_xjsot"]
+[ext_resource type="Texture2D" uid="uid://bhjodt7lvlg20" path="res://Componentes/Assets/Tileset/E de interactuar.png" id="2_knds5"]
+[ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="2_kq35n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vq16u"]
+size = Vector2(30, 37)
+
+[node name="PantallaMapa" type="Area2D" unique_id=1321286137]
+script = ExtResource("1_jq1ni")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=622181645]
+position = Vector2(2.9802322e-08, -10)
+scale = Vector2(0.23779297, 0.1484375)
+color = Color(0.003921569, 0.6313726, 0.36862746, 1)
+energy = 1.08
+texture = ExtResource("2_kq35n")
+
+[node name="TeclaE" type="Sprite2D" parent="." unique_id=809014209]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-7.1525574e-07, -26)
+scale = Vector2(0.047549795, 0.04754978)
+texture = ExtResource("2_knds5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=537797830]
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("1_xjsot")
+
+[node name="ColisionPantallaMapa" type="CollisionShape2D" parent="." unique_id=741053734]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_vq16u")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
