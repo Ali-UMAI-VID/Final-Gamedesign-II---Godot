@@ -2,14 +2,15 @@ extends Area2D
 
 @onready var tecla_e = $TeclaE
 var jugador_dentro = false
-@export var player: PackedScene
-
+@export var numero_mapa: int
 func _on_body_entered(body):
 	if body is Jugador:
+		Globales.frame_pantalla = numero_mapa
 		jugador_dentro = true
-
+		
 func _physics_process(_delta):
-	print(Globales.puede_moverse)
+	
+	#print(Globales.puede_moverse)
 	if jugador_dentro and Globales.mostrando_mapa == false:
 		tecla_e.modulate.a = 1.0
 

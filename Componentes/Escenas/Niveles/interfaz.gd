@@ -7,7 +7,7 @@ extends CanvasLayer
 var esperando_cierre = false
 
 func _physics_process(_delta):
-
+	mapa.frame = Globales.frame_pantalla
 	misiones.text = "Mision: 
 . " + str(Globales.tarjetas) + "/3 de tarjetas
 .	Activar la autodestrucción"

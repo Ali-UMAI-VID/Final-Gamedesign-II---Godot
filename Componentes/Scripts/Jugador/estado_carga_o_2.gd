@@ -10,7 +10,7 @@ func _process(delta):
 			Globales.puede_moverse = false
 		else:
 			Globales.puede_moverse = true
-			print ("true porque no apreta E")
+			#print ("true porque no apreta E")
 
 
 func _on_area_jugador_area_exited(area):

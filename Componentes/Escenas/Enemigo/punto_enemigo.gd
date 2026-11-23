@@ -9,5 +9,6 @@ func _physics_process(delta):
 
 func _on_area_entered(area):
 	if area.is_in_group("Punto_enemigo"):
+		print("Detector activado: ", nro_punto)
 		Globales.ene_sigue_a = nro_punto
-		print(Globales.ene_sigue_a)
+		print("Nuevo punto: ", Globales.ene_sigue_a)

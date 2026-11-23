@@ -8,9 +8,10 @@ func entrada():
 	pass
 	#maquina.jugador.movimiento_lateral_activado = true
 func _physics_process(delta):
-	if Globales.puede_moverse == true:
-		velocidad = 200
-	else: velocidad = 0
+	if Globales.puede_moverse == true and Globales.esta_corriendo == false:
+		velocidad = 100
+	if Globales.puede_moverse == false:
+		velocidad = 0
 
 	var direccion: int = 0
 	var escalera: int = 0

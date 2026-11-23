@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://bic13ccbr47at" path="res://Componentes/Sonidos/Enemigo/dragon-studio-alien-sounds-463202.mp3" id="6_4h8to"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vq16u"]
-size = Vector2(1175.9043, 674.6992)
+size = Vector2(7060.245, 104.81937)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vq16u"]
 radius = 741.6668
@@ -37,7 +37,7 @@ size = Vector2(1109.0144, 97.095375)
 [sub_resource type="CircleShape2D" id="CircleShape2D_vpy8e"]
 radius = 26.506027
 
-[node name="enemigoIA" type="CharacterBody2D" unique_id=2044227649 node_paths=PackedStringArray("mirada", "Cercania_sonido", "perseguir_timer")]
+[node name="enemigoIA" type="CharacterBody2D" unique_id=2044227649 node_paths=PackedStringArray("mirada", "Cercania_sonido")]
 scale = Vector2(0.415, 0.415)
 motion_mode = 1
 wall_min_slide_angle = 0.0
@@ -45,13 +45,12 @@ script = ExtResource("1_seoi2")
 mirada = NodePath("mirada_enemigo")
 speed = 150.0
 Cercania_sonido = NodePath("RuidodecercaniaEnemigo")
-perseguir_timer = NodePath("TimerPerseguir")
 
 [node name="Area_punto" type="Area2D" parent="." unique_id=1205798600 groups=["Punto_enemigo"]]
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="colision_punto" type="CollisionShape2D" parent="Area_punto" unique_id=1974083633]
-position = Vector2(-6.1035156e-05, 3.0517578e-05)
+position = Vector2(-3.0517578e-05, -2.4096375)
 scale = Vector2(0.99999946, 0.99999946)
 shape = SubResource("RectangleShape2D_vq16u")
 debug_color = Color(0.70196074, 0.5390157, 0.530633, 0.41960785)
@@ -64,7 +63,7 @@ scale = Vector2(0.415, 0.415)
 shape = SubResource("CircleShape2D_vq16u")
 debug_color = Color(0, 0.70196074, 0.1427287, 0.41960785)
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=879052464]
+[node name="SpriteEnemigo" type="AnimatedSprite2D" parent="." unique_id=879052464]
 position = Vector2(-28.915672, -7.228916)
 scale = Vector2(0.780719, 0.716917)
 sprite_frames = SubResource("SpriteFrames_vpy8e")
@@ -84,16 +83,6 @@ shape = SubResource("RectangleShape2D_7llaj")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1335557601]
 path_desired_distance = 40.0
 
-[node name="Timerquieto" type="Timer" parent="." unique_id=608664314]
-wait_time = 0.5
-
-[node name="TimerPerseguir" type="Timer" parent="." unique_id=370818705]
-wait_time = 7.0
-
-[node name="TimerRastreo" type="Timer" parent="." unique_id=1259930098]
-wait_time = 0.5
-autostart = true
-
 [node name="RuidodecercaniaEnemigo" type="AudioStreamPlayer2D" parent="." unique_id=696899243]
 scale = Vector2(0.415, 0.415)
 stream = ExtResource("6_4h8to")
@@ -108,7 +97,5 @@ debug_color = Color(1, 0.059892774, 0, 0.41960785)
 [connection signal="body_entered" from="area_ruido_ene" to="." method="_on_area_ruido_ene_body_entered"]
 [connection signal="body_exited" from="area_ruido_ene" to="." method="_on_area_ruido_ene_body_exited"]
 [connection signal="body_entered" from="mirada_enemigo" to="." method="_on_mirada_enemigo_body_entered"]
-[connection signal="timeout" from="Timerquieto" to="." method="_on_timerquieto_timeout"]
-[connection signal="timeout" from="TimerPerseguir" to="." method="_on_timer_perseguir_timer_timeout"]
-[connection signal="timeout" from="TimerRastreo" to="." method="_on_timer_rastreo_timeout"]
+[connection signal="body_exited" from="mirada_enemigo" to="." method="_on_mirada_enemigo_body_exited"]
 [connection signal="body_entered" from="ataque_area" to="." method="_on_ataque_area_body_entered"]

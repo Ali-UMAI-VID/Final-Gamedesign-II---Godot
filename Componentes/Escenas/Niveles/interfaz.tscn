@@ -92,6 +92,7 @@ text = "Misiones:
 . Activar la autodestrucción"
 
 [node name="Mapa" type="AnimatedSprite2D" parent="." unique_id=391374598]
+modulate = Color(1, 1, 1, 0)
 position = Vector2(-0.21612689, 0.12567404)
 scale = Vector2(1.5068918, 1.4466723)
 sprite_frames = SubResource("SpriteFrames_vq16u")
