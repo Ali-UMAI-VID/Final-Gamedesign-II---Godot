@@ -8,7 +8,7 @@
 size = Vector2(7060.245, 104.81937)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vq16u"]
-radius = 741.6668
+radius = 1154.1699
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4h8to"]
 atlas = ExtResource("2_4h8to")
@@ -87,6 +87,7 @@ path_desired_distance = 40.0
 scale = Vector2(0.415, 0.415)
 stream = ExtResource("6_4h8to")
 volume_db = -15.0
+bus = &"Efectos"
 
 [node name="ataque_area" type="Area2D" parent="." unique_id=1095659171]
 

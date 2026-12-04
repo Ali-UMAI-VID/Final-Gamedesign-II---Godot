@@ -3,6 +3,8 @@ class_name EstadoCaminar
 @onready var animacion_jugador = $"../../AnimacionJugador"
 @onready var jugador = $"../.."
 @export var velocidad : float = 100
+@onready var corriendo : AudioStreamPlayer2D = $"../../Corriendo"
+@onready var poco_oxigeno : AudioStreamPlayer2D = $"../../Poco_Oxigeno"
 
 func entrada():
 	pass
@@ -33,6 +35,7 @@ func _physics_process(delta):
 		jugador.velocity.x = direccion * velocidad
 		jugador.velocity.y = escalera * velocidad
 		jugador.move_and_slide()
+		
 		if Input.is_action_pressed("Correr"):
 			Globales.esta_corriendo = true
 			velocidad = 200

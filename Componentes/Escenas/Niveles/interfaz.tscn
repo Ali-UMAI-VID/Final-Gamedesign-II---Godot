@@ -25,6 +25,86 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_ivbd2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tarjetas:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Autodestruccion:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Salir:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pyqc1"]
+resource_name = "Salir_animacion"
+
+[sub_resource type="Animation" id="Animation_me34i"]
+resource_name = "Tarjetas_animacion"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tarjetas:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_66jv2"]
+resource_name = "autodestruccion_animacion"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Autodestruccion:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_07o6i"]
+_data = {
+&"RESET": SubResource("Animation_ivbd2"),
+&"Salir_animacion": SubResource("Animation_pyqc1"),
+&"Tarjetas_animacion": SubResource("Animation_me34i"),
+&"autodestruccion_animacion": SubResource("Animation_66jv2")
+}
+
 [node name="Interfaz" type="CanvasLayer" unique_id=462487421]
 scale = Vector2(0.665, 0.665)
 transform = Transform2D(0.665, 0, 0, 0.665, 0, 0)
@@ -75,21 +155,61 @@ position = Vector2(1822.837, 876.762)
 scale = Vector2(1.275, 1.275)
 texture = ExtResource("3_i10do")
 
-[node name="Misiones" type="Label" parent="." unique_id=145246750]
+[node name="Misiones" type="Label" parent="." unique_id=941710927]
+anchors_preset = -1
+anchor_left = 1.5040001
+anchor_right = 1.5040001
+offset_left = -1395.9512
+offset_top = 61.654137
+offset_right = -804.9734
+offset_bottom = 126.65414
+pivot_offset = Vector2(445.99988, 3.8146973e-06)
+theme_override_fonts/font = ExtResource("8_ivbd2")
+theme_override_font_sizes/font_size = 64
+text = "Misiones:"
+
+[node name="Tarjetas" type="Label" parent="." unique_id=145246750]
 anchors_preset = -1
 anchor_left = 1.5040001
 anchor_right = 1.5040001
 offset_left = -1395.9509
-offset_top = 61.65413
-offset_right = -61.950928
-offset_bottom = 604.6541
+offset_top = 169.9248
+offset_right = -15.499756
+offset_bottom = 712.9248
 pivot_offset = Vector2(445.99988, 3.8146973e-06)
 theme_override_fonts/font = ExtResource("8_ivbd2")
-theme_override_font_sizes/font_size = 64
-text = "Misiones:
-. 0/3 de tarjetas
+theme_override_font_sizes/font_size = 48
+text = ". Recolectar 3/3 tarjetas para
+ingresar a la sala del reactor."
 
-. Activar la autodestrucción"
+[node name="Autodestruccion" type="Label" parent="." unique_id=1406178233]
+visible = false
+anchors_preset = -1
+anchor_left = 1.5040001
+anchor_right = 1.5040001
+offset_left = -1395.9509
+offset_top = 169.9248
+offset_right = -15.499756
+offset_bottom = 712.9248
+pivot_offset = Vector2(445.99988, 3.8146973e-06)
+theme_override_fonts/font = ExtResource("8_ivbd2")
+theme_override_font_sizes/font_size = 48
+text = ". Inicia la cuenta regresiva para 
+la autodestrucción."
+
+[node name="Salir" type="Label" parent="." unique_id=349249048]
+visible = false
+anchors_preset = -1
+anchor_left = 1.5040001
+anchor_right = 1.5040001
+offset_left = -1395.9509
+offset_top = 169.9248
+offset_right = -15.499756
+offset_bottom = 712.9248
+pivot_offset = Vector2(445.99988, 3.8146973e-06)
+theme_override_fonts/font = ExtResource("8_ivbd2")
+theme_override_font_sizes/font_size = 48
+text = ". Ve hacia la salida."
 
 [node name="Mapa" type="AnimatedSprite2D" parent="." unique_id=391374598]
 modulate = Color(1, 1, 1, 0)
@@ -97,3 +217,7 @@ position = Vector2(-0.21612689, 0.12567404)
 scale = Vector2(1.5068918, 1.4466723)
 sprite_frames = SubResource("SpriteFrames_vq16u")
 offset = Vector2(960.1435, 539.9131)
+
+[node name="AnimacionMisiones" type="AnimationPlayer" parent="." unique_id=258938235]
+libraries/ = SubResource("AnimationLibrary_07o6i")
+autoplay = &"RESET"

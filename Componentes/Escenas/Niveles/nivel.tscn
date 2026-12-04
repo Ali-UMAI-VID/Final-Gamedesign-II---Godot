@@ -22,6 +22,8 @@
 [ext_resource type="AudioStream" uid="uid://7525gcp8pep3" path="res://Componentes/Sonidos/Mapa/Sonido ambiente 1.wav" id="16_jhwf0"]
 [ext_resource type="PackedScene" uid="uid://bsuxh81u67klt" path="res://Componentes/Escenas/Objetos/puerta.tscn" id="18_s3o2m"]
 [ext_resource type="PackedScene" uid="uid://cyk44ja6mrq1r" path="res://Componentes/Escenas/Objetos/pantalla_mapa.tscn" id="21_fx4xr"]
+[ext_resource type="Script" uid="uid://n1hxbjnlgj70" path="res://Componentes/Escenas/Niveles/pausa.gd" id="23_8jo8m"]
+[ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="24_babmr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_weagc"]
 size = Vector2(79, 29)
@@ -58,13 +60,258 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0, 0, 0, 0.7058824)]
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LuzPeligro4:enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LuzPeligro8:enabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LuzPeligro1:enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LuzPeligro2:enabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LuzPeligro3:enabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LuzPeligro5:enabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("LuzPeligro6:enabled")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("LuzPeligro7:enabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("LuzPeligro9:enabled")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("LuzPeligro10:enabled")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_babmr"]
+resource_name = "Timer"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LuzPeligro4:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.02500001, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LuzPeligro8:enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.02500001, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LuzPeligro1:enabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.02500001, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LuzPeligro2:enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LuzPeligro3:enabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LuzPeligro5:enabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LuzPeligro6:enabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("LuzPeligro7:enabled")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("LuzPeligro9:enabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("LuzPeligro10:enabled")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fx4xr"]
 _data = {
 &"Luz": SubResource("Animation_0g5ej"),
-&"RESET": SubResource("Animation_hldon")
+&"RESET": SubResource("Animation_hldon"),
+&"Timer": SubResource("Animation_babmr")
 }
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_vq16u"]
@@ -6165,8 +6412,10 @@ animations = [{
 size = Vector2(243, 60)
 
 [node name="Nivel" type="Node2D" unique_id=570729040 node_paths=PackedStringArray("enemigo")]
+process_mode = 1
 position = Vector2(107, 66)
 script = ExtResource("1_8sa1v")
+escena_menu_path = "res://Componentes/Escenas/Niveles/menu.tscn"
 enemigo = NodePath("enemigoIA")
 
 [node name="AreaFinJuego" type="Area2D" parent="." unique_id=2855464]
@@ -6188,7 +6437,7 @@ libraries/ = SubResource("AnimationLibrary_fx4xr")
 autoplay = &"Luz"
 
 [node name="Oscuridad" type="CanvasModulate" parent="." unique_id=255497685]
-color = Color(0, 0, 0, 0.7058824)
+color = Color(0, 0, 0, 1)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2143361949]
 position = Vector2(0, 1)
@@ -6360,8 +6609,10 @@ position = Vector2(1230, -2)
 [node name="AudioMotor" type="AudioStreamPlayer2D" parent="AreaRuidoMotor" unique_id=392675483]
 position = Vector2(209, 128)
 stream = ExtResource("16_b0k44")
+volume_db = -16.308
 autoplay = true
 max_distance = 1393.0
+bus = &"Efectos"
 
 [node name="ColisionRuidoMotor" type="CollisionShape2D" parent="AreaRuidoMotor" unique_id=832415960]
 position = Vector2(392.5, 97)
@@ -6371,10 +6622,195 @@ debug_color = Color(0, 0.70196074, 0.118760675, 0.41960785)
 [node name="AudioFondo" type="AudioStreamPlayer2D" parent="." unique_id=2132189530]
 position = Vector2(1628, 90)
 stream = ExtResource("16_jhwf0")
+volume_db = -6.154
 autoplay = true
+
+[node name="LuzPeligro4" type="PointLight2D" parent="." unique_id=538550383]
+position = Vector2(843.24994, 144.00003)
+scale = Vector2(2.5605469, 1.2656252)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="LuzPeligro8" type="PointLight2D" parent="." unique_id=28224303]
+position = Vector2(182, 687.5)
+scale = Vector2(2.2421875, 1.1132814)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="LuzPeligro1" type="PointLight2D" parent="." unique_id=375444196]
+position = Vector2(1493.5, 127)
+scale = Vector2(1.9726561, 1.0078124)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="LuzPeligro2" type="PointLight2D" parent="." unique_id=1090028485]
+position = Vector2(1494, 702.87506)
+scale = Vector2(1.9746094, 0.9912111)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="LuzPeligro3" type="PointLight2D" parent="." unique_id=1110376651]
+position = Vector2(1466.5, 412.99997)
+scale = Vector2(2.1367185, 0.7265625)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="LuzPeligro5" type="PointLight2D" parent="." unique_id=285759546]
+position = Vector2(856.00006, 663)
+scale = Vector2(2.5605469, 1.2656252)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="LuzPeligro6" type="PointLight2D" parent="." unique_id=193108113]
+position = Vector2(856.00006, 401)
+scale = Vector2(2.5605469, 1.2656252)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="LuzPeligro7" type="PointLight2D" parent="." unique_id=97849062]
+position = Vector2(282.5, 417)
+scale = Vector2(3.0273435, 0.7265625)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="LuzPeligro9" type="PointLight2D" parent="." unique_id=397807812]
+position = Vector2(250, 123.750015)
+scale = Vector2(1.7109375, 0.9824219)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="LuzPeligro10" type="PointLight2D" parent="." unique_id=1394521411]
+position = Vector2(-75.5, 241.5)
+scale = Vector2(0.33984375, 2.0273438)
+enabled = false
+color = Color(1, 0, 0.028928757, 1)
+energy = 2.0
+texture = ExtResource("24_babmr")
+
+[node name="Pausa" type="CanvasLayer" parent="." unique_id=169227692]
+process_mode = 3
+visible = false
+script = ExtResource("23_8jo8m")
+
+[node name="PanelContainer" type="PanelContainer" parent="Pausa" unique_id=1541587867]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Pausa" unique_id=1424673185]
+modulate = Color(0, 0.62987864, 2.7356017, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pausa" unique_id=1969315982]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.5
+offset_top = -168.0
+offset_right = 183.5
+offset_bottom = 195.96997
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(183.5, 161.70502)
+
+[node name="Label" type="Label" parent="Pausa/VBoxContainer" unique_id=1523636309]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "
+Pausa
+"
+horizontal_alignment = 1
+
+[node name="TabContainer" type="TabContainer" parent="Pausa/VBoxContainer" unique_id=1608354936]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Sonido" type="VBoxContainer" parent="Pausa/VBoxContainer/TabContainer" unique_id=757393248]
+layout_mode = 2
+theme_override_constants/separation = 22
+metadata/_tab_index = 0
+
+[node name="Sonido General2" type="Label" parent="Pausa/VBoxContainer/TabContainer/Sonido" unique_id=1581924213]
+layout_mode = 2
+text = "Sonido general"
+
+[node name="SliderGeneral" type="HSlider" parent="Pausa/VBoxContainer/TabContainer/Sonido/Sonido General2" unique_id=767206355]
+layout_mode = 0
+offset_top = 27.0
+offset_right = 367.0
+offset_bottom = 43.0
+min_value = -50.0
+max_value = 0.0
+step = 10.0
+
+[node name="Música" type="Label" parent="Pausa/VBoxContainer/TabContainer/Sonido" unique_id=806493956]
+layout_mode = 2
+text = "Música"
+
+[node name="SliderMúsica" type="HSlider" parent="Pausa/VBoxContainer/TabContainer/Sonido/Música" unique_id=230227606]
+layout_mode = 0
+offset_top = 27.0
+offset_right = 367.0
+offset_bottom = 43.0
+min_value = -50.0
+max_value = 0.0
+step = 10.0
+
+[node name="Efectos de audio" type="Label" parent="Pausa/VBoxContainer/TabContainer/Sonido" unique_id=37115085]
+layout_mode = 2
+text = "Efectos de audio"
+
+[node name="SliderEfectos" type="HSlider" parent="Pausa/VBoxContainer/TabContainer/Sonido/Efectos de audio" unique_id=2137318610]
+layout_mode = 0
+offset_top = 27.0
+offset_right = 367.0
+offset_bottom = 43.0
+min_value = -50.0
+max_value = 0.0
+step = 10.0
+
+[node name="Volver al menú" type="Button" parent="Pausa" unique_id=355493105]
+offset_left = 777.0
+offset_top = 756.0
+offset_right = 1144.0
+offset_bottom = 794.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Volver al menú"
 
 [connection signal="body_entered" from="AreaFinJuego" to="." method="_on_area_fin_juego_body_entered"]
 [connection signal="body_entered" from="AreaMuerteSalida" to="." method="_on_area_muerte_salida_body_entered"]
 [connection signal="area_exited" from="AreaPuertaSalida" to="." method="_on_area_puerta_salida_area_exited"]
 [connection signal="body_entered" from="AreaPuertaSalida" to="." method="_on_area_puerta_salida_body_entered"]
 [connection signal="body_entered" from="AreaRuidoMotor" to="." method="_on_area_ruido_motor_body_entered"]
+[connection signal="value_changed" from="Pausa/VBoxContainer/TabContainer/Sonido/Sonido General2/SliderGeneral" to="Pausa" method="_on_slider_general_value_changed"]
+[connection signal="value_changed" from="Pausa/VBoxContainer/TabContainer/Sonido/Música/SliderMúsica" to="Pausa" method="_on_slider_música_value_changed"]
+[connection signal="value_changed" from="Pausa/VBoxContainer/TabContainer/Sonido/Efectos de audio/SliderEfectos" to="Pausa" method="_on_slider_efectos_value_changed"]
+[connection signal="pressed" from="Pausa/Volver al menú" to="." method="_on_volver_al_menú_pressed"]

@@ -13,7 +13,7 @@ size = Vector2(990.77856, 667.8257)
 scale = Vector2(0.175, 0.175)
 script = ExtResource("1_6hfkt")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1478343674]
+[node name="SpriteTarjeta" type="Sprite2D" parent="." unique_id=1478343674]
 scale = Vector2(0.175, 0.175)
 texture = ExtResource("2_w3s05")
 centered = false
@@ -33,8 +33,12 @@ texture = ExtResource("3_w3s05")
 [node name="SonidoLlave2" type="AudioStreamPlayer2D" parent="." unique_id=608023724]
 scale = Vector2(0.99999994, 0.99999994)
 stream = ExtResource("4_3aagv")
+volume_db = -29.0
+bus = &"Efectos"
 
 [node name="SonidoLlave1" type="AudioStreamPlayer2D" parent="." unique_id=2130750814]
 stream = ExtResource("5_4q6uw")
+volume_db = -29.231
+bus = &"Efectos"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,5 +1,11 @@
 extends Node2D
 class_name nivel
+@export_file_path("*.tscn") var escena_menu_path : String
+@onready var master_volumen = AudioServer.get_bus_index("Master")
+@onready var música_volumen = AudioServer.get_bus_index("Musica")
+@onready var efectos_volumen = AudioServer.get_bus_index("Efectos")
+
+
 @export var enemigo: EnemigoIA
 
 @onready var jugador = $Jugador
@@ -24,11 +30,27 @@ var area_salida = false
 
 @onready var audio_motor = $AreaRuidoMotor/AudioMotor
 
+
+@onready var pausa = $Pausa
+
+@onready var volver_al_menú = $"Pausa/Volver al menú"
+
+
+func _ready():
+	pausa.visible = false
+	#Globales.tarjetas = 3
+
 func _process(delta):
 	if Globales.vidas == 1:
 		luz_animacion.play("Luz")
+
+	elif Globales.timer <= 59:
+		luz_animacion.play("Timer")
+
 	else:
 		luz_animacion.stop()
+		
+		
 	if area_salida == true:
 		pass
 		#if Input.is_action_pressed("Accion"):
@@ -41,6 +63,9 @@ func _process(delta):
 	$Jugador/Interfaz.barra_vida.value = Globales.vidas * 33.33
 
 func _physics_process(delta):
+
+	get_tree().paused = pausa.visible
+
 	if Globales.mostrando_mapa == true:
 		oxigeno.modulate.a = 0.0
 	else: oxigeno.modulate.a = 1.0
@@ -122,3 +147,12 @@ func _on_area_muerte_salida_body_entered(body):
 func _on_area_fin_juego_body_entered(body):
 	if body is Jugador:
 		pass
+
+
+func _on_volver_al_menú_pressed():
+	pausa.visible = false
+	get_tree().paused = false
+	Globales.oxigeno = 100
+	Globales.vidas = 3
+	Globales.tarjetas = 0
+	get_tree().change_scene_to_file("res://Componentes/Escenas/Niveles/menu.tscn")

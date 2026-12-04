@@ -1,17 +1,33 @@
 extends CanvasLayer
 @onready var barra_oxigeno = $BarraOxigeno
 @onready var barra_vida = $BarraVida
-@onready var misiones = $Misiones
 @onready var mapa = $Mapa
+@onready var tarjetas = $Tarjetas
+@onready var autodestruccion = $Autodestruccion
+@onready var salir = $Salir
+@onready var animacion_misiones = $AnimacionMisiones
 
 var esperando_cierre = false
 
 func _physics_process(_delta):
 	mapa.frame = Globales.frame_pantalla
-	misiones.text = "Mision: 
-. " + str(Globales.tarjetas) + "/3 de tarjetas
-.	Activar la autodestrucción"
+	if Globales.tarjetas < 3 and Globales.timer == 60:
+		tarjetas.text = ". Recolectar " + str(Globales.tarjetas) + "/3 tarjetas para
+		ingresar a la sala del reactor."
 
+	if Globales.tarjetas == 3 and Globales.timer == 60:
+		animacion_misiones.play("Tarjetas_animacion")
+		await animacion_misiones.animation_finished
+		tarjetas.visible = false
+		autodestruccion.visible = true
+
+	if Globales.timer <= 59:
+		animacion_misiones.play("autodestruccion_animacion")
+		await animacion_misiones.animation_finished
+		autodestruccion.visible = false
+		salir.visible = true
+	
+	
 	if Globales.mostrando_mapa == true:
 		mapa.modulate.a = 1.0
 		Globales.puede_moverse = false
