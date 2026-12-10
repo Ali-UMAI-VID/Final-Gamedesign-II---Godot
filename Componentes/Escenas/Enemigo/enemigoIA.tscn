@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bmsltnusif8fc"]
 
 [ext_resource type="Script" uid="uid://brhfab1mierm0" path="res://Componentes/Scripts/Enemigo/enemigo.gd" id="1_seoi2"]
-[ext_resource type="Texture2D" uid="uid://bspupl40r6mac" path="res://Componentes/Sprites/Enemigo/Arcade - Alien vs. Predator - Enemies & Bosses - Alien 1.png" id="2_4h8to"]
+[ext_resource type="Texture2D" uid="uid://oyqvtaqs8ga2" path="res://Componentes/Assets/Enemigo/Alien-ataque.png" id="2_kedtw"]
+[ext_resource type="Texture2D" uid="uid://rbn8qb274wnh" path="res://Componentes/Assets/Enemigo/Alien_normal.png" id="3_4h8to"]
+[ext_resource type="Texture2D" uid="uid://cb3dg7qrd0h5h" path="res://Componentes/Assets/Enemigo/Alien_persecucion.png" id="4_1vrs1"]
 [ext_resource type="AudioStream" uid="uid://bic13ccbr47at" path="res://Componentes/Sonidos/Enemigo/dragon-studio-alien-sounds-463202.mp3" id="6_4h8to"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vq16u"]
@@ -10,21 +12,147 @@ size = Vector2(7060.245, 104.81937)
 [sub_resource type="CircleShape2D" id="CircleShape2D_vq16u"]
 radius = 1154.1699
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4h8to"]
-atlas = ExtResource("2_4h8to")
-region = Rect2(0, 0, 203, 112)
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6keo"]
+atlas = ExtResource("2_kedtw")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8acra"]
+atlas = ExtResource("2_kedtw")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hekvi"]
+atlas = ExtResource("2_kedtw")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrcsj"]
+atlas = ExtResource("2_kedtw")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_714dh"]
+atlas = ExtResource("2_kedtw")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwwsq"]
+atlas = ExtResource("2_kedtw")
+region = Rect2(1280, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pex15"]
+atlas = ExtResource("3_4h8to")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2qgc"]
+atlas = ExtResource("3_4h8to")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vqi3"]
+atlas = ExtResource("3_4h8to")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_filb8"]
+atlas = ExtResource("3_4h8to")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkc77"]
+atlas = ExtResource("3_4h8to")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rchds"]
+atlas = ExtResource("3_4h8to")
+region = Rect2(1280, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oeebb"]
+atlas = ExtResource("4_1vrs1")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2eas"]
+atlas = ExtResource("4_1vrs1")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wop4f"]
+atlas = ExtResource("4_1vrs1")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61b8h"]
+atlas = ExtResource("4_1vrs1")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxwjy"]
+atlas = ExtResource("4_1vrs1")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2fxf"]
+atlas = ExtResource("4_1vrs1")
+region = Rect2(1280, 0, 256, 256)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vpy8e"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4h8to")
+"texture": SubResource("AtlasTexture_w6keo")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_4h8to")
+"texture": SubResource("AtlasTexture_8acra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hekvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrcsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_714dh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwwsq")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"Ataque",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pex15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2qgc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vqi3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_filb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkc77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rchds")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oeebb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2eas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wop4f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61b8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxwjy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2fxf")
+}],
+"loop": 1,
+"name": &"Persecusión",
 "speed": 5.0
 }]
 
@@ -64,9 +192,9 @@ shape = SubResource("CircleShape2D_vq16u")
 debug_color = Color(0, 0.70196074, 0.1427287, 0.41960785)
 
 [node name="SpriteEnemigo" type="AnimatedSprite2D" parent="." unique_id=879052464]
-position = Vector2(-28.915672, -7.228916)
-scale = Vector2(0.780719, 0.716917)
+scale = Vector2(0.221, 0.195)
 sprite_frames = SubResource("SpriteFrames_vpy8e")
+animation = &"Persecusión"
 
 [node name="enemigo_colision" type="CollisionShape2D" parent="." unique_id=1547080500]
 scale = Vector2(0.415, 0.415)
@@ -95,8 +223,13 @@ bus = &"Efectos"
 shape = SubResource("CircleShape2D_vpy8e")
 debug_color = Color(1, 0.059892774, 0, 0.41960785)
 
+[node name="TimerAtaque" type="Timer" parent="." unique_id=1020401464]
+one_shot = true
+
 [connection signal="body_entered" from="area_ruido_ene" to="." method="_on_area_ruido_ene_body_entered"]
 [connection signal="body_exited" from="area_ruido_ene" to="." method="_on_area_ruido_ene_body_exited"]
 [connection signal="body_entered" from="mirada_enemigo" to="." method="_on_mirada_enemigo_body_entered"]
 [connection signal="body_exited" from="mirada_enemigo" to="." method="_on_mirada_enemigo_body_exited"]
 [connection signal="body_entered" from="ataque_area" to="." method="_on_ataque_area_body_entered"]
+[connection signal="body_exited" from="ataque_area" to="." method="_on_ataque_area_body_exited"]
+[connection signal="timeout" from="TimerAtaque" to="." method="_on_timer_ataque_timeout"]

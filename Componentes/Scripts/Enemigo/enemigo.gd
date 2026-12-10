@@ -25,20 +25,24 @@ var estado : String = "vigilando"
 @onready var punto_enemigo_6 = $"../Punto_enemigo6"
 @onready var punto_enemigo_7 = $"../Punto_enemigo7"
 @onready var sprite_enemigo = $SpriteEnemigo
+@onready var timer_ataque = $TimerAtaque
+
+
 var direction:Vector2
 var jugador_en_mirada: bool = false
 var ultimo_punto: int = 0
 var persecucion_activa: bool = false
+var colision_jugador:bool = false
 func _ready():
-	Globales.ene_sigue_a = 1
 
+	Globales.ene_sigue_a = 1
 
 func _physics_process(_delta):
 
-	if direction.x > 0:
-		sprite_enemigo.flip_h = false
-	elif direction.x < 0:
-		sprite_enemigo.flip_h = true
+	if direction.x < 0:
+		sprite_enemigo.flip_h = false # Mira a la izquierda
+	elif direction.x > 0:
+		sprite_enemigo.flip_h = true # Mira a la derecha
 
 	if Globales.timer <= 59:
 		estado = "persiguiendo"
@@ -59,6 +63,7 @@ func _physics_process(_delta):
 # -------------------------
 
 func _ene_vigilando():
+	sprite_enemigo.play("Normal")
 	print("Punto actual: ", ultimo_punto)
 	print("Punto global: ", Globales.ene_sigue_a)
 	print("Destino: ", navigation_agent_2d.target_position)
@@ -95,6 +100,7 @@ func _ene_vigilando():
 # -------------------------
 
 func _ene_persiguiendo():
+	sprite_enemigo.play("Persecusión")
 	veloPerseguir = 110
 
 	navigation_agent_2d.target_position = player.global_position
@@ -166,4 +172,24 @@ func _on_area_ruido_ene_body_exited(body):
 
 func _on_ataque_area_body_entered(body):
 	if body is Jugador:
+		colision_jugador = true
+
+		sprite_enemigo.play("Ataque")
+
+		# Resta la primera vida inmediatamente
 		Globales.vidas -= 1
+
+		# Inicia el contador
+		timer_ataque.start()
+
+
+func _on_ataque_area_body_exited(body):
+	if body is Jugador:
+		colision_jugador = false
+		timer_ataque.stop()
+
+
+func _on_timer_ataque_timeout():
+	if colision_jugador == true:
+		Globales.vidas -= 1
+		timer_ataque.start()

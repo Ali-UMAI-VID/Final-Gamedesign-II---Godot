@@ -6,43 +6,61 @@ class_name EstadoCaminar
 @onready var corriendo : AudioStreamPlayer2D = $"../../Corriendo"
 @onready var poco_oxigeno : AudioStreamPlayer2D = $"../../Poco_Oxigeno"
 
+
 func entrada():
 	pass
 	#maquina.jugador.movimiento_lateral_activado = true
 func _physics_process(delta):
-	if Globales.puede_moverse == true and Globales.esta_corriendo == false:
-		velocidad = 100
-	if Globales.puede_moverse == false:
-		velocidad = 0
+	var direccion := Vector2.ZERO
 
-	var direccion: int = 0
-	var escalera: int = 0
-	if Globales.puede_moverse == true:
+	# Comprobar si está corriendo
+	Globales.esta_corriendo = (
+		Input.is_action_pressed("Correr")
+		and Globales.puede_moverse
+	)
+
+	# Establecer velocidad
+	if not Globales.puede_moverse:
+		velocidad = 0
+	elif Globales.esta_corriendo:
+		velocidad = 200
+	else:
+		velocidad = 100
+
+	if Globales.puede_moverse:
+		# Movimiento horizontal
 		if Input.is_action_pressed("Mov_izquierda"):
+			direccion.x = -1
 			animacion_jugador.flip_h = true
-			direccion = -1
-			#Globales.direccion_jugador = Vector2.LEFT
-		if Input.is_action_pressed("Mov_derecha"):
+
+		elif Input.is_action_pressed("Mov_derecha"):
+			direccion.x = 1
 			animacion_jugador.flip_h = false
-			direccion = 1
-			#Globales.direccion_jugador = Vector2.RIGHT
+
+		# Movimiento vertical
 		if Input.is_action_pressed("Mov_arriba"):
-			escalera = -1
-			#Globales.direccion_jugador = Vector2.UP
-		if Input.is_action_pressed("Mov_abajo"):
-			escalera = 1
-			#Globales.direccion_jugador = Vector2.DOWN
-		jugador.velocity.x = direccion * velocidad
-		jugador.velocity.y = escalera * velocidad
+			direccion.y = -1
+
+		elif Input.is_action_pressed("Mov_abajo"):
+			direccion.y = 1
+
+		# Elegir una sola animación
+		if direccion.y < 0:
+			animacion_jugador.play("Caminar_espalda")
+		elif direccion.y > 0:
+			animacion_jugador.play("Caminar_frente")
+		elif direccion.x != 0:
+			animacion_jugador.play("Caminar_der_izq")
+		else:
+			animacion_jugador.stop()
+
+		direccion = direccion.normalized()
+		jugador.velocity = direccion * velocidad
 		jugador.move_and_slide()
-		
-		if Input.is_action_pressed("Correr"):
-			Globales.esta_corriendo = true
-			velocidad = 200
-			#await get_tree().create_timer(2.0).timeout
-		if not Input.is_action_pressed("Correr"):
-			Globales.esta_corriendo = false
-			velocidad = 100
+
+	else:
+		jugador.velocity = Vector2.ZERO
+		animacion_jugador.stop()
 
 func _on_area_jugador_area_entered(area):
 	if area.is_in_group("Carga_oxigeno"):
