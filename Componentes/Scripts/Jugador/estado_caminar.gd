@@ -5,6 +5,7 @@ class_name EstadoCaminar
 @export var velocidad : float = 100
 @onready var corriendo : AudioStreamPlayer2D = $"../../Corriendo"
 @onready var poco_oxigeno : AudioStreamPlayer2D = $"../../Poco_Oxigeno"
+@onready var luz_jugador = $"../../LuzJugador"
 
 
 func entrada():
@@ -65,3 +66,5 @@ func _physics_process(delta):
 func _on_area_jugador_area_entered(area):
 	if area.is_in_group("Carga_oxigeno"):
 		maquina.transcicionar("Estado_Oxigeno")
+	if area.is_in_group("Final"):
+		luz_jugador.visible = false

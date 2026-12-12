@@ -101,7 +101,10 @@ func _ene_vigilando():
 
 func _ene_persiguiendo():
 	sprite_enemigo.play("Persecusión")
-	veloPerseguir = 110
+	if Globales.timer <= 59:
+		veloPerseguir = 70
+	if Globales.timer == 60:
+		veloPerseguir = 110
 
 	navigation_agent_2d.target_position = player.global_position
 

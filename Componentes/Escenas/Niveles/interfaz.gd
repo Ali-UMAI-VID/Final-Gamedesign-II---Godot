@@ -26,8 +26,8 @@ func _physics_process(_delta):
 		await animacion_misiones.animation_finished
 		autodestruccion.visible = false
 		salir.visible = true
-	
-	
+
+
 	if Globales.mostrando_mapa == true:
 		mapa.modulate.a = 1.0
 		Globales.puede_moverse = false

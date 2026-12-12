@@ -4,7 +4,7 @@ class_name nivel
 @onready var master_volumen = AudioServer.get_bus_index("Master")
 @onready var música_volumen = AudioServer.get_bus_index("Musica")
 @onready var efectos_volumen = AudioServer.get_bus_index("Efectos")
-
+@export_file_path("*.tscn") var escena_final_path : String
 
 @export var enemigo: EnemigoIA
 
@@ -146,8 +146,10 @@ func _on_area_muerte_salida_body_entered(body):
 
 func _on_area_fin_juego_body_entered(body):
 	if body is Jugador:
-		pass
-
+		Globales.puede_moverse = false
+		enemigo.queue_free()
+		await 5
+		get_tree().change_scene_to_file("res://Componentes/Escenas/Niveles/victoria.tscn")
 
 func _on_volver_al_menú_pressed():
 	pausa.visible = false

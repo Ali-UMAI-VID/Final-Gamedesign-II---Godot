@@ -14,4 +14,4 @@ var timer: float = 60
 #var direccion_jugador: Vector2 = Vector2.UP
 var ene_sigue_a: int = 0
 var ene_persigue: bool = false
-var tarjetas: int  = 0
+var tarjetas: int  = 3

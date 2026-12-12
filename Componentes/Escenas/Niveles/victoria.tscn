@@ -1,6 +1,288 @@
 [gd_scene format=3 uid="uid://85h4hwn3qb3a"]
 
-[ext_resource type="Texture2D" uid="uid://cvte7bdgcxxx6" path="res://Componentes/Assets/Interfaz/Pantallas/Fin del juego.png" id="1_1vvpf"]
+[ext_resource type="Script" uid="uid://c4dhj31y35pu5" path="res://Componentes/Escenas/Niveles/victoria.gd" id="1_b6hq8"]
+[ext_resource type="Texture2D" uid="uid://cjaxc7q3bqhh5" path="res://Componentes/Sprites/Niveles/Espacio final/000.png" id="2_vu2uo"]
+[ext_resource type="Texture2D" uid="uid://dmc5knu43af78" path="res://Componentes/Sprites/Niveles/Espacio final/001.png" id="3_k1m4s"]
+[ext_resource type="Texture2D" uid="uid://dw76xy65rkkf8" path="res://Componentes/Sprites/Niveles/Espacio final/002.png" id="4_s3nge"]
+[ext_resource type="Texture2D" uid="uid://cvih2kuomr31l" path="res://Componentes/Sprites/Niveles/Espacio final/003.png" id="5_5uicp"]
+[ext_resource type="Texture2D" uid="uid://c5wv5ec5gsx0q" path="res://Componentes/Sprites/Niveles/Espacio final/004.png" id="6_wf4f3"]
+[ext_resource type="Texture2D" uid="uid://dwasmyd8uyhx" path="res://Componentes/Sprites/Niveles/Espacio final/005.png" id="7_448wq"]
+[ext_resource type="Texture2D" uid="uid://bo4debwhpw5op" path="res://Componentes/Sprites/Niveles/Espacio final/006.png" id="8_suiq5"]
+[ext_resource type="Texture2D" uid="uid://bs4tv3rf86lym" path="res://Componentes/Sprites/Niveles/Espacio final/007.png" id="9_0453f"]
+[ext_resource type="Texture2D" uid="uid://i6s02shsb5qo" path="res://Componentes/Sprites/Niveles/Espacio final/008.png" id="10_jl270"]
+[ext_resource type="Texture2D" uid="uid://d31emyeqpcpt8" path="res://Componentes/Sprites/Niveles/Espacio final/009.png" id="11_bqf2y"]
+[ext_resource type="Texture2D" uid="uid://be7nqqr46lo43" path="res://Componentes/Sprites/Niveles/Espacio final/010.png" id="12_tbxeo"]
+[ext_resource type="Texture2D" uid="uid://bkcanltsey5tf" path="res://Componentes/Sprites/Niveles/Espacio final/011.png" id="13_h5mgk"]
+[ext_resource type="Texture2D" uid="uid://blp5vcwhwoea5" path="res://Componentes/Sprites/Niveles/Espacio final/012.png" id="14_2jqm2"]
+[ext_resource type="Texture2D" uid="uid://jr10q3l0khoe" path="res://Componentes/Sprites/Niveles/Espacio final/013.png" id="15_wcfbl"]
+[ext_resource type="Texture2D" uid="uid://bgn24t71x55bu" path="res://Componentes/Sprites/Niveles/Espacio final/014.png" id="16_k7p4h"]
+[ext_resource type="Texture2D" uid="uid://83aeqtef0toy" path="res://Componentes/Sprites/Niveles/Espacio final/015.png" id="17_y6u17"]
+[ext_resource type="Texture2D" uid="uid://diuf6jfa1peo6" path="res://Componentes/Sprites/Niveles/Espacio final/016.png" id="18_2o0n0"]
+[ext_resource type="Texture2D" uid="uid://dsakpvooqpip7" path="res://Componentes/Sprites/Niveles/Espacio final/017.png" id="19_wbpkx"]
+[ext_resource type="Texture2D" uid="uid://btup7wo51v3ao" path="res://Componentes/Sprites/Niveles/Espacio final/018.png" id="20_ij0ql"]
+[ext_resource type="Texture2D" uid="uid://cqsu1d2jahjpc" path="res://Componentes/Sprites/Niveles/Espacio final/019.png" id="21_jiicy"]
+[ext_resource type="Texture2D" uid="uid://dg05g7063fdt" path="res://Componentes/Sprites/Niveles/Espacio final/020.png" id="22_fat5s"]
+[ext_resource type="Texture2D" uid="uid://ddtodbnqcmwup" path="res://Componentes/Sprites/Niveles/Espacio final/021.png" id="23_vnx7c"]
+[ext_resource type="Texture2D" uid="uid://d0lfj4vihekxx" path="res://Componentes/Sprites/Niveles/Espacio final/022.png" id="24_qp67q"]
+[ext_resource type="Texture2D" uid="uid://dy505cwf3wqfy" path="res://Componentes/Sprites/Niveles/Espacio final/023.png" id="25_r3m48"]
+[ext_resource type="Texture2D" uid="uid://cbbus7vkrg3us" path="res://Componentes/Sprites/Niveles/Espacio final/024.png" id="26_wdguh"]
+[ext_resource type="Texture2D" uid="uid://dqa8omo0h35gx" path="res://Componentes/Sprites/Niveles/Espacio final/025.png" id="27_suxui"]
+[ext_resource type="Texture2D" uid="uid://bn1je1n6enrv8" path="res://Componentes/Sprites/Niveles/Espacio final/026.png" id="28_aabux"]
+[ext_resource type="Texture2D" uid="uid://c10sjvo4xyckx" path="res://Componentes/Sprites/Niveles/Espacio final/027.png" id="29_462o0"]
+[ext_resource type="Texture2D" uid="uid://c5akbx23280y7" path="res://Componentes/Sprites/Niveles/Espacio final/028.png" id="30_pja2c"]
+[ext_resource type="Texture2D" uid="uid://c1bjh444uhwue" path="res://Componentes/Sprites/Niveles/Espacio final/029.png" id="31_750ix"]
+[ext_resource type="Texture2D" uid="uid://brxt3kh1qtu2l" path="res://Componentes/Sprites/Niveles/Espacio final/030.png" id="32_f1a6r"]
+[ext_resource type="Texture2D" uid="uid://df3dt4ytgh5b" path="res://Componentes/Sprites/Niveles/Espacio final/031.png" id="33_sxpv6"]
+[ext_resource type="Texture2D" uid="uid://daeeyurud4pf0" path="res://Componentes/Sprites/Niveles/Espacio final/032.png" id="34_cw5eo"]
+[ext_resource type="Texture2D" uid="uid://cs6skxq1oxak0" path="res://Componentes/Sprites/Niveles/Espacio final/033.png" id="35_ax02g"]
+[ext_resource type="Texture2D" uid="uid://by1vonxr5r3db" path="res://Componentes/Sprites/Niveles/Espacio final/034.png" id="36_3r0ic"]
+[ext_resource type="Texture2D" uid="uid://cwum2mah6kx1w" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e1.png" id="37_r3m48"]
+[ext_resource type="Texture2D" uid="uid://bbwsnqu17uul0" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e2.png" id="38_wdguh"]
+[ext_resource type="Texture2D" uid="uid://bpghrs8yuma8g" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e3.png" id="39_suxui"]
+[ext_resource type="Texture2D" uid="uid://ci7a3fo0mvprb" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e4.png" id="40_aabux"]
+[ext_resource type="Texture2D" uid="uid://1thl3nf8dtlc" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e5.png" id="41_462o0"]
+[ext_resource type="Texture2D" uid="uid://bf5y8pf1kw1jw" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e6.png" id="42_pja2c"]
+[ext_resource type="Texture2D" uid="uid://wgthlgc7dt5o" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e7.png" id="43_750ix"]
+[ext_resource type="Texture2D" uid="uid://c5wnc4pgsyxja" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e8.png" id="44_f1a6r"]
+[ext_resource type="Texture2D" uid="uid://b2xidr6y8c8jv" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e9.png" id="45_sxpv6"]
+[ext_resource type="Texture2D" uid="uid://viwk2342bkj" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e10.png" id="46_cw5eo"]
+[ext_resource type="Texture2D" uid="uid://1buah4nhmm0l" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e11.png" id="47_ax02g"]
+[ext_resource type="Texture2D" uid="uid://bkjobr5ukdf1c" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e12.png" id="48_3r0ic"]
+[ext_resource type="Texture2D" uid="uid://co8d064sbed88" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e13.png" id="49_hxntu"]
+[ext_resource type="Texture2D" uid="uid://btpw73eixj4r4" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e14.png" id="50_0b18g"]
+[ext_resource type="Texture2D" uid="uid://c62yv2s7w2qqx" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e15.png" id="51_rhr0i"]
+[ext_resource type="Texture2D" uid="uid://cobwug4e32o1e" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e16.png" id="52_87x58"]
+[ext_resource type="Texture2D" uid="uid://fxn61os2e3xk" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e17.png" id="53_pqhfu"]
+[ext_resource type="Texture2D" uid="uid://d156c4o88ykak" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e18.png" id="54_m0p0g"]
+[ext_resource type="Texture2D" uid="uid://b4nooeks8b0a8" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e19.png" id="55_1hssg"]
+[ext_resource type="Texture2D" uid="uid://bj6rw1in05smv" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e20.png" id="56_hxnc4"]
+[ext_resource type="Texture2D" uid="uid://cxkomxd3wl3vb" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e21.png" id="57_s6131"]
+[ext_resource type="Texture2D" uid="uid://c76xlqpihlq6l" path="res://Componentes/Sprites/Niveles/Explosion/explosion-e22.png" id="58_irrn1"]
+[ext_resource type="Texture2D" uid="uid://bvtxau61i4omc" path="res://Componentes/Assets/Interfaz/Pantallas/Final Juego.png" id="59_hp678"]
+[ext_resource type="Texture2D" uid="uid://cd5hvgft3qtf8" path="res://Componentes/Assets/Interfaz/Pantallas/Fin del juego - nave.png" id="60_jwbf3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vq16u"]
+animations = [{
+"frames": [{
+"duration": 0.4,
+"texture": ExtResource("2_vu2uo")
+}, {
+"duration": 0.4,
+"texture": ExtResource("3_k1m4s")
+}, {
+"duration": 0.4,
+"texture": ExtResource("4_s3nge")
+}, {
+"duration": 0.4,
+"texture": ExtResource("5_5uicp")
+}, {
+"duration": 0.4,
+"texture": ExtResource("6_wf4f3")
+}, {
+"duration": 0.4,
+"texture": ExtResource("7_448wq")
+}, {
+"duration": 0.4,
+"texture": ExtResource("8_suiq5")
+}, {
+"duration": 0.4,
+"texture": ExtResource("9_0453f")
+}, {
+"duration": 0.4,
+"texture": ExtResource("10_jl270")
+}, {
+"duration": 0.4,
+"texture": ExtResource("11_bqf2y")
+}, {
+"duration": 0.4,
+"texture": ExtResource("12_tbxeo")
+}, {
+"duration": 0.4,
+"texture": ExtResource("13_h5mgk")
+}, {
+"duration": 0.4,
+"texture": ExtResource("14_2jqm2")
+}, {
+"duration": 0.4,
+"texture": ExtResource("15_wcfbl")
+}, {
+"duration": 0.4,
+"texture": ExtResource("16_k7p4h")
+}, {
+"duration": 0.4,
+"texture": ExtResource("17_y6u17")
+}, {
+"duration": 0.4,
+"texture": ExtResource("18_2o0n0")
+}, {
+"duration": 0.4,
+"texture": ExtResource("19_wbpkx")
+}, {
+"duration": 0.4,
+"texture": ExtResource("20_ij0ql")
+}, {
+"duration": 0.4,
+"texture": ExtResource("21_jiicy")
+}, {
+"duration": 0.4,
+"texture": ExtResource("22_fat5s")
+}, {
+"duration": 0.4,
+"texture": ExtResource("23_vnx7c")
+}, {
+"duration": 0.4,
+"texture": ExtResource("24_qp67q")
+}, {
+"duration": 0.4,
+"texture": ExtResource("25_r3m48")
+}, {
+"duration": 0.4,
+"texture": ExtResource("26_wdguh")
+}, {
+"duration": 0.4,
+"texture": ExtResource("27_suxui")
+}, {
+"duration": 0.4,
+"texture": ExtResource("28_aabux")
+}, {
+"duration": 0.4,
+"texture": ExtResource("29_462o0")
+}, {
+"duration": 0.4,
+"texture": ExtResource("30_pja2c")
+}, {
+"duration": 0.4,
+"texture": ExtResource("31_750ix")
+}, {
+"duration": 0.4,
+"texture": ExtResource("32_f1a6r")
+}, {
+"duration": 0.4,
+"texture": ExtResource("33_sxpv6")
+}, {
+"duration": 0.4,
+"texture": ExtResource("34_cw5eo")
+}, {
+"duration": 0.4,
+"texture": ExtResource("35_ax02g")
+}, {
+"duration": 0.4,
+"texture": ExtResource("36_3r0ic")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vpy8e"]
+animations = [{
+"frames": [{
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": null
+}, {
+"duration": 0.3,
+"texture": ExtResource("37_r3m48")
+}, {
+"duration": 0.3,
+"texture": ExtResource("38_wdguh")
+}, {
+"duration": 0.3,
+"texture": ExtResource("39_suxui")
+}, {
+"duration": 0.3,
+"texture": ExtResource("40_aabux")
+}, {
+"duration": 0.3,
+"texture": ExtResource("41_462o0")
+}, {
+"duration": 0.3,
+"texture": ExtResource("42_pja2c")
+}, {
+"duration": 0.3,
+"texture": ExtResource("43_750ix")
+}, {
+"duration": 0.3,
+"texture": ExtResource("44_f1a6r")
+}, {
+"duration": 0.3,
+"texture": ExtResource("45_sxpv6")
+}, {
+"duration": 0.3,
+"texture": ExtResource("46_cw5eo")
+}, {
+"duration": 0.3,
+"texture": ExtResource("47_ax02g")
+}, {
+"duration": 0.3,
+"texture": ExtResource("48_3r0ic")
+}, {
+"duration": 0.3,
+"texture": ExtResource("49_hxntu")
+}, {
+"duration": 0.3,
+"texture": ExtResource("50_0b18g")
+}, {
+"duration": 0.3,
+"texture": ExtResource("51_rhr0i")
+}, {
+"duration": 0.3,
+"texture": ExtResource("52_87x58")
+}, {
+"duration": 0.3,
+"texture": ExtResource("53_pqhfu")
+}, {
+"duration": 0.3,
+"texture": ExtResource("54_m0p0g")
+}, {
+"duration": 0.3,
+"texture": ExtResource("55_1hssg")
+}, {
+"duration": 0.3,
+"texture": ExtResource("56_hxnc4")
+}, {
+"duration": 0.3,
+"texture": ExtResource("57_s6131")
+}, {
+"duration": 0.3,
+"texture": ExtResource("58_irrn1")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Victoria" type="Control" unique_id=798792508]
 layout_mode = 3
@@ -9,6 +291,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_b6hq8")
+escena_menu_path = "res://Componentes/Escenas/Niveles/menu.tscn"
+
+[node name="EspacioSprite" type="AnimatedSprite2D" parent="." unique_id=2037067563]
+position = Vector2(980, 542.00006)
+scale = Vector2(3.49, 3.49)
+sprite_frames = SubResource("SpriteFrames_vq16u")
+frame_progress = 0.45955187
+
+[node name="ExplosionSprite" type="AnimatedSprite2D" parent="." unique_id=225837378]
+visible = false
+position = Vector2(1920, 1080)
+scale = Vector2(3.48, 3.48)
+sprite_frames = SubResource("SpriteFrames_vpy8e")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1328496681]
 layout_mode = 0
@@ -17,4 +313,27 @@ offset_top = -99.0
 offset_right = 1921.0
 offset_bottom = 1080.0
 pivot_offset = Vector2(56, 99)
-texture = ExtResource("1_1vvpf")
+texture = ExtResource("59_hp678")
+
+[node name="Menu_boton" type="Button" parent="." unique_id=296949319]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 463.0
+offset_right = 691.0
+offset_bottom = 542.0
+
+[node name="Salir_boton" type="Button" parent="." unique_id=2026871300]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 577.0
+offset_right = 691.0
+offset_bottom = 656.0
+
+[node name="NaveSprite" type="Sprite2D" parent="." unique_id=1901401015]
+position = Vector2(2001, 1226)
+rotation = -0.5846853
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("60_jwbf3")
+
+[connection signal="pressed" from="Menu_boton" to="." method="_on_menu_boton_pressed"]
+[connection signal="pressed" from="Salir_boton" to="." method="_on_salir_boton_pressed"]

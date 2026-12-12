@@ -120,7 +120,7 @@ size = Vector2(24.5, 33.185562)
 [node name="Jugador" type="CharacterBody2D" unique_id=2082224300]
 script = ExtResource("1_qtn0f")
 
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=607421432]
+[node name="LuzJugador" type="PointLight2D" parent="." unique_id=607421432]
 position = Vector2(0, 1)
 scale = Vector2(0.7675781, 0.7675781)
 energy = 1.37
