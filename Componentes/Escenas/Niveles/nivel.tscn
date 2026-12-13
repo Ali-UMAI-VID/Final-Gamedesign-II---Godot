@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://c2w7felnw0juf" path="res://Componentes/Sonidos/Mapa/Alarma-final-1.mp3" id="2_thojr"]
 [ext_resource type="Texture2D" uid="uid://dx1002absq5qy" path="res://Componentes/Sprites/Niveles/tileset_sf.png" id="3_4k5w0"]
 [ext_resource type="PackedScene" uid="uid://crcmhhyefq5yw" path="res://Componentes/Escenas/Jugador/jugador.tscn" id="3_l67f6"]
+[ext_resource type="AudioStream" uid="uid://d0ih41b2smgv6" path="res://Componentes/Sonidos/Enemigo/Alien final 1.wav" id="3_nfh24"]
 [ext_resource type="Texture2D" uid="uid://phebm46pqjli" path="res://Componentes/Assets/Tileset/tileset_sf.png" id="4_x8p5i"]
 [ext_resource type="PackedScene" uid="uid://dbssjf6ag4vvj" path="res://Componentes/Escenas/Objetos/pantalla_timer.tscn" id="5_hldon"]
 [ext_resource type="Texture2D" uid="uid://83quekntuybg" path="res://Componentes/Assets/Tileset/tileset_sf2.png" id="5_jhwf0"]
@@ -6424,6 +6425,9 @@ stream = ExtResource("2_thojr")
 bus = &"Efectos"
 parameters/looping = true
 
+[node name="AudioEnemigoFinal" type="AudioStreamPlayer2D" parent="." unique_id=747776422]
+stream = ExtResource("3_nfh24")
+
 [node name="Oscuridad" type="CanvasModulate" parent="." unique_id=255497685]
 color = Color(0, 0, 0, 1)
 
@@ -6529,7 +6533,7 @@ waypoints = [null, null, null, null, null, null, null, null, null, null, null, n
 player = NodePath("../Jugador")
 
 [node name="Jugador" parent="." unique_id=2082224300 instance=ExtResource("3_l67f6")]
-position = Vector2(1297, 177)
+position = Vector2(0, 773.95)
 
 [node name="Camera2D" type="Camera2D" parent="Jugador" unique_id=1709982811]
 scale = Vector2(0.8333333, 0.8333333)
@@ -6615,7 +6619,7 @@ position = Vector2(1230, -2)
 [node name="AudioMotor" type="AudioStreamPlayer2D" parent="AreaRuidoMotor" unique_id=392675483]
 position = Vector2(209, 128)
 stream = ExtResource("16_b0k44")
-volume_db = -16.308
+volume_db = 6.154
 autoplay = true
 max_distance = 1393.0
 bus = &"Efectos"

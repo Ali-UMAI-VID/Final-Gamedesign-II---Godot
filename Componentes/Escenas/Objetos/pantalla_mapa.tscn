@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://6otx7wbosttj" path="res://Componentes/Assets/Tileset/PantallaMapa.png" id="1_xjsot"]
 [ext_resource type="Texture2D" uid="uid://bhjodt7lvlg20" path="res://Componentes/Assets/Tileset/E de interactuar.png" id="2_knds5"]
 [ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="2_kq35n"]
+[ext_resource type="AudioStream" uid="uid://cs3bmoasurpf2" path="res://Componentes/Sonidos/Mapa/Mapa.mp3" id="5_kq35n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vq16u"]
 size = Vector2(30, 37)
@@ -31,6 +32,9 @@ texture = ExtResource("1_xjsot")
 [node name="ColisionPantallaMapa" type="CollisionShape2D" parent="." unique_id=741053734]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_vq16u")
+
+[node name="AudioMapa" type="AudioStreamPlayer2D" parent="." unique_id=1919824713]
+stream = ExtResource("5_kq35n")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

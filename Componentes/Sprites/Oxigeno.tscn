@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://coa5xvwyo48hf" path="res://Componentes/Sprites/Objetos/Oxigenador.png" id="2_qpmj1"]
 [ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="3_qpmj1"]
 [ext_resource type="Texture2D" uid="uid://bhjodt7lvlg20" path="res://Componentes/Assets/Tileset/E de interactuar.png" id="4_tnnpn"]
+[ext_resource type="AudioStream" uid="uid://bk4ysw5j8sieb" path="res://Componentes/Sonidos/Mapa/Oxigeno.mp3" id="5_lva8s"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vq16u"]
 radius = 98.76544
@@ -43,6 +44,10 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(-9.094947e-13, -117.85715)
 scale = Vector2(0.2715947, 0.27159467)
 texture = ExtResource("4_tnnpn")
+
+[node name="CargandoOxigeno" type="AudioStreamPlayer2D" parent="." unique_id=1837671895]
+stream = ExtResource("5_lva8s")
+parameters/looping = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

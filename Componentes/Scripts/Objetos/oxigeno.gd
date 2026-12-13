@@ -3,6 +3,7 @@ extends Area2D
 var jugador_dentro: bool = false
 @onready var tecla_e = $TeclaE
 @onready var luz_oxigeno = $LuzOxigeno
+@onready var cargando_oxigeno: AudioStreamPlayer2D = $CargandoOxigeno
 
 func _physics_process(delta):
 	if Globales.nivel_terminado == true:
@@ -23,8 +24,11 @@ func _process(delta):
 	if jugador_dentro:
 		if Input.is_action_pressed("Accion"):
 			Globales.gana_oxigeno = true
+			if not cargando_oxigeno.playing:
+				cargando_oxigeno.play()
 		else:
 			Globales.gana_oxigeno = false
+			cargando_oxigeno.stop()
 
 func _on_body_entered(body):
 	if body is Jugador:

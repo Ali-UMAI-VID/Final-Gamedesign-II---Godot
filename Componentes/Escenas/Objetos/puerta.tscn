@@ -83,12 +83,10 @@ script = ExtResource("1_htdrr")
 
 [node name="SonidoPuertaEntrada" type="AudioStreamPlayer2D" parent="." unique_id=2063789589]
 stream = ExtResource("2_ewjd0")
-volume_db = 13.846
 pitch_scale = 2.25
 
 [node name="SonidoPuertaSalida" type="AudioStreamPlayer2D" parent="." unique_id=712015315]
 stream = ExtResource("3_fgdyl")
-volume_db = 13.846
 pitch_scale = 2.25
 
 [node name="AnimacionPuerta" type="AnimatedSprite2D" parent="." unique_id=271768669]

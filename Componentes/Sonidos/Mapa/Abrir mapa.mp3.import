@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dbjnn7v3dmhn0"
+path="res://.godot/imported/Abrir mapa.mp3-a72bddd180d3821caafd9bf3b7a53d3e.mp3str"
+
+[deps]
+
+source_file="res://Componentes/Sonidos/Mapa/Abrir mapa.mp3"
+dest_files=["res://.godot/imported/Abrir mapa.mp3-a72bddd180d3821caafd9bf3b7a53d3e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

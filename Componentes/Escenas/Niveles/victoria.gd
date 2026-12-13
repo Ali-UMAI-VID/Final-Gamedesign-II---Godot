@@ -5,10 +5,16 @@ var posicion_final: Vector2 = Vector2(691.0, -340)
 @onready var nave_sprite = $NaveSprite
 @onready var explosion_sprite = $ExplosionSprite
 @onready var timer_explosion = $TimerExplosion
+@onready var audio_final = $AudioFinal
+@onready var audio_nave = $AudioNave
+@onready var audio_explosion = $AudioExplosion
 
 func _ready():
+	audio_nave.play()
+	audio_final.play()
 	explosion_sprite.visible = true
 	explosion_sprite.play("default")
+	audio_explosion.play()
 
 	# Movimiento de la nave
 	var tween = create_tween()

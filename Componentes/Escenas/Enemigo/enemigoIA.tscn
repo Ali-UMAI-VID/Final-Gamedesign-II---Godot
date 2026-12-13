@@ -4,13 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://oyqvtaqs8ga2" path="res://Componentes/Assets/Enemigo/Alien-ataque.png" id="2_kedtw"]
 [ext_resource type="Texture2D" uid="uid://rbn8qb274wnh" path="res://Componentes/Assets/Enemigo/Alien_normal.png" id="3_4h8to"]
 [ext_resource type="Texture2D" uid="uid://cb3dg7qrd0h5h" path="res://Componentes/Assets/Enemigo/Alien_persecucion.png" id="4_1vrs1"]
-[ext_resource type="AudioStream" uid="uid://bic13ccbr47at" path="res://Componentes/Sonidos/Enemigo/dragon-studio-alien-sounds-463202.mp3" id="6_4h8to"]
+[ext_resource type="AudioStream" uid="uid://be0w8cesdtk21" path="res://Componentes/Sonidos/Enemigo/Alien-Cerca-_1_.mp3" id="6_w6keo"]
+[ext_resource type="AudioStream" uid="uid://bw4wp8d6nknkj" path="res://Componentes/Sonidos/Enemigo/Alien-a-lo-lejos-_1_.mp3" id="7_8acra"]
+[ext_resource type="AudioStream" uid="uid://3g5yso4h2i2f" path="res://Componentes/Sonidos/Enemigo/Alien-atacando.mp3.mp3" id="8_hekvi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b5vyj"]
+radius = 3904.313
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vq16u"]
 size = Vector2(7060.245, 104.81937)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vq16u"]
-radius = 1154.1699
+radius = 1650.9644
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w6keo"]
 atlas = ExtResource("2_kedtw")
@@ -160,19 +165,25 @@ animations = [{
 radius = 17.419075
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7llaj"]
-size = Vector2(1109.0144, 97.095375)
+size = Vector2(1283.2053, 534.185)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vpy8e"]
 radius = 26.506027
 
-[node name="enemigoIA" type="CharacterBody2D" unique_id=2044227649 node_paths=PackedStringArray("mirada", "Cercania_sonido")]
+[node name="enemigoIA" type="CharacterBody2D" unique_id=2044227649 node_paths=PackedStringArray("mirada")]
 scale = Vector2(0.415, 0.415)
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_seoi2")
 mirada = NodePath("mirada_enemigo")
 speed = 150.0
-Cercania_sonido = NodePath("RuidodecercaniaEnemigo")
+
+[node name="area_ruido_ene_lejos" type="Area2D" parent="." unique_id=412469459]
+scale = Vector2(0.41499996, 0.41499996)
+
+[node name="CollisionSonido" type="CollisionShape2D" parent="area_ruido_ene_lejos" unique_id=48102157]
+shape = SubResource("CircleShape2D_b5vyj")
+debug_color = Color(0, 0.70196074, 0.23755649, 0.41960785)
 
 [node name="Area_punto" type="Area2D" parent="." unique_id=1205798600 groups=["Punto_enemigo"]]
 scale = Vector2(0.99999994, 0.99999994)
@@ -205,17 +216,11 @@ debug_color = Color(1, 0.9300269, 0, 0.41960785)
 scale = Vector2(0.415, 0.415)
 
 [node name="Colision_mirada" type="CollisionShape2D" parent="mirada_enemigo" unique_id=1726573442]
-position = Vector2(328.05933, -7.9031305)
+position = Vector2(214, 0)
 shape = SubResource("RectangleShape2D_7llaj")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1335557601]
 path_desired_distance = 40.0
-
-[node name="RuidodecercaniaEnemigo" type="AudioStreamPlayer2D" parent="." unique_id=696899243]
-scale = Vector2(0.415, 0.415)
-stream = ExtResource("6_4h8to")
-volume_db = -15.0
-bus = &"Efectos"
 
 [node name="ataque_area" type="Area2D" parent="." unique_id=1095659171]
 
@@ -224,10 +229,30 @@ shape = SubResource("CircleShape2D_vpy8e")
 debug_color = Color(1, 0.059892774, 0, 0.41960785)
 
 [node name="TimerAtaque" type="Timer" parent="." unique_id=1020401464]
+wait_time = 3.0
 one_shot = true
 
+[node name="AudioAlienCerca" type="AudioStreamPlayer2D" parent="." unique_id=918742498]
+stream = ExtResource("6_w6keo")
+volume_db = -14.462
+bus = &"Efectos"
+
+[node name="AudioAlienLejos" type="AudioStreamPlayer2D" parent="." unique_id=1902910779]
+stream = ExtResource("7_8acra")
+attenuation = 9.915228e-05
+panning_strength = 3.0
+bus = &"Efectos"
+
+[node name="AudioAlienAtaque" type="AudioStreamPlayer2D" parent="." unique_id=1723875469]
+rotation = 0.0020741567
+stream = ExtResource("8_hekvi")
+volume_db = 9.0
+pitch_scale = 1.5
+bus = &"Efectos"
+parameters/looping = true
+
+[connection signal="body_entered" from="area_ruido_ene_lejos" to="." method="_on_area_ruido_ene_lejos_body_entered"]
 [connection signal="body_entered" from="area_ruido_ene" to="." method="_on_area_ruido_ene_body_entered"]
-[connection signal="body_exited" from="area_ruido_ene" to="." method="_on_area_ruido_ene_body_exited"]
 [connection signal="body_entered" from="mirada_enemigo" to="." method="_on_mirada_enemigo_body_entered"]
 [connection signal="body_exited" from="mirada_enemigo" to="." method="_on_mirada_enemigo_body_exited"]
 [connection signal="body_entered" from="ataque_area" to="." method="_on_ataque_area_body_entered"]

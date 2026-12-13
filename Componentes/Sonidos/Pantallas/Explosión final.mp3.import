@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://uctmx8j8bqar"
+path="res://.godot/imported/Explosión final.mp3-090aa8f69de98d37804802c055662d65.mp3str"
+
+[deps]
+
+source_file="res://Componentes/Sonidos/Pantallas/Explosión final.mp3"
+dest_files=["res://.godot/imported/Explosión final.mp3-090aa8f69de98d37804802c055662d65.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

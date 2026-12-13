@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bhgcppj2gk00f" path="res://Componentes/Escenas/Niveles/menu.gd" id="1_fu3lt"]
 [ext_resource type="Texture2D" uid="uid://cjblijt2hwpp7" path="res://Componentes/Assets/Interfaz/Pantallas/Menu Alien.png" id="1_hhete"]
+[ext_resource type="AudioStream" uid="uid://dgb48d8obxit4" path="res://Componentes/Sonidos/Pantallas/Musica_Menu_Alien__1_.mp3.mp3" id="3_lvtdm"]
 
 [node name="Menu" type="Control" unique_id=394333280]
 layout_mode = 3
@@ -24,5 +25,9 @@ offset_left = 728.0
 offset_top = 402.0
 offset_right = 1192.0
 offset_bottom = 475.0
+
+[node name="AudioMenu" type="AudioStreamPlayer2D" parent="." unique_id=777701961]
+stream = ExtResource("3_lvtdm")
+parameters/looping = true
 
 [connection signal="pressed" from="Jugar_boton" to="." method="_on_jugar_boton_pressed"]

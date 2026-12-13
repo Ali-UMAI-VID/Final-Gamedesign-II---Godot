@@ -28,6 +28,7 @@ var area_salida = false
 @onready var punto_enemigo_5 = $Punto_enemigo5
 @onready var punto_enemigo_6 = $Punto_enemigo6
 @onready var punto_enemigo_7 = $Punto_enemigo7
+@onready var audio_enemigo_final = $AudioEnemigoFinal
 
 @onready var audio_motor = $AreaRuidoMotor/AudioMotor
 
@@ -161,8 +162,10 @@ func _on_area_fin_juego_body_entered(body):
 
 		Globales.puede_moverse = false
 		luz_animacion.stop()
+		luz_animacion.play("RESET")
 
 		if is_instance_valid(enemigo):
+			audio_enemigo_final.play()
 			enemigo.queue_free()
 
 		await get_tree().create_timer(5.0).timeout

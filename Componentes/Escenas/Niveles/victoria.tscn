@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c4dhj31y35pu5" path="res://Componentes/Escenas/Niveles/victoria.gd" id="1_b6hq8"]
 [ext_resource type="Texture2D" uid="uid://cjaxc7q3bqhh5" path="res://Componentes/Sprites/Niveles/Espacio final/000.png" id="2_vu2uo"]
+[ext_resource type="AudioStream" uid="uid://b5ef6h45o0cwh" path="res://Componentes/Sonidos/Pantallas/Musica_Final_Alien__1_.mp3.mp3" id="2_wdguh"]
+[ext_resource type="AudioStream" uid="uid://ssciyiojrd65" path="res://Componentes/Sonidos/Pantallas/Nave espacial final.wav" id="3_aabux"]
 [ext_resource type="Texture2D" uid="uid://dmc5knu43af78" path="res://Componentes/Sprites/Niveles/Espacio final/001.png" id="3_k1m4s"]
+[ext_resource type="AudioStream" uid="uid://uctmx8j8bqar" path="res://Componentes/Sonidos/Pantallas/Explosión final.mp3" id="4_462o0"]
 [ext_resource type="Texture2D" uid="uid://dw76xy65rkkf8" path="res://Componentes/Sprites/Niveles/Espacio final/002.png" id="4_s3nge"]
 [ext_resource type="Texture2D" uid="uid://cvih2kuomr31l" path="res://Componentes/Sprites/Niveles/Espacio final/003.png" id="5_5uicp"]
 [ext_resource type="Texture2D" uid="uid://c5wv5ec5gsx0q" path="res://Componentes/Sprites/Niveles/Espacio final/004.png" id="6_wf4f3"]
@@ -293,6 +296,20 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b6hq8")
 escena_menu_path = "res://Componentes/Escenas/Niveles/menu.tscn"
+
+[node name="AudioFinal" type="AudioStreamPlayer2D" parent="." unique_id=636712661]
+stream = ExtResource("2_wdguh")
+parameters/looping = true
+
+[node name="AudioNave" type="AudioStreamPlayer2D" parent="." unique_id=455896425]
+stream = ExtResource("3_aabux")
+volume_db = 5.538
+
+[node name="AudioExplosion" type="AudioStreamPlayer2D" parent="." unique_id=114170426]
+stream = ExtResource("4_462o0")
+volume_db = 24.0
+pitch_scale = 0.58
+parameters/looping = true
 
 [node name="EspacioSprite" type="AnimatedSprite2D" parent="." unique_id=2037067563]
 position = Vector2(980, 542.00006)

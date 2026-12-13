@@ -5,7 +5,6 @@ class_name EnemigoIA
 @export var mirada : Area2D
 @export var waypoints: Array[Marker2D]
 @export var speed: float
-@export var Cercania_sonido : AudioStreamPlayer2D
 
 var veloPerseguir: int = 50
 @export var player: Jugador
@@ -26,6 +25,10 @@ var estado : String = "vigilando"
 @onready var punto_enemigo_7 = $"../Punto_enemigo7"
 @onready var sprite_enemigo = $SpriteEnemigo
 @onready var timer_ataque = $TimerAtaque
+@onready var audio_alien_cerca = $AudioAlienCerca
+@onready var audio_alien_lejos = $AudioAlienLejos
+@onready var audio_alien_ataque = $AudioAlienAtaque
+@onready var colision_mirada = $mirada_enemigo/Colision_mirada
 
 
 var direction:Vector2
@@ -33,11 +36,24 @@ var jugador_en_mirada: bool = false
 var ultimo_punto: int = 0
 var persecucion_activa: bool = false
 var colision_jugador:bool = false
+
+var timer_ruidos: float = 0.0
+
 func _ready():
 
 	Globales.ene_sigue_a = 1
 
-func _physics_process(_delta):
+func _physics_process(delta):
+	if direction.x > 0:
+		colision_mirada.position.x = 214
+	elif direction.x < 0:
+		colision_mirada.position.x = -214
+	if timer_ruidos > 0:
+		timer_ruidos -= delta
+
+		if timer_ruidos < 0:
+			timer_ruidos = 0
+
 
 	if direction.x < 0:
 		sprite_enemigo.flip_h = false # Mira a la izquierda
@@ -64,9 +80,9 @@ func _physics_process(_delta):
 
 func _ene_vigilando():
 	sprite_enemigo.play("Normal")
-	print("Punto actual: ", ultimo_punto)
-	print("Punto global: ", Globales.ene_sigue_a)
-	print("Destino: ", navigation_agent_2d.target_position)
+	#print("Punto actual: ", ultimo_punto)
+	#print("Punto global: ", Globales.ene_sigue_a)
+	#print("Destino: ", navigation_agent_2d.target_position)
 	veloPerseguir = 70
 
 	if Globales.ene_sigue_a != ultimo_punto:
@@ -102,7 +118,7 @@ func _ene_vigilando():
 func _ene_persiguiendo():
 	sprite_enemigo.play("Persecusión")
 	if Globales.timer <= 59:
-		veloPerseguir = 70
+		veloPerseguir = 190
 	if Globales.timer == 60:
 		veloPerseguir = 110
 
@@ -160,13 +176,10 @@ func _on_mirada_enemigo_body_exited(body):
 # -------------------------
 
 func _on_area_ruido_ene_body_entered(body):
-	if body is Jugador:
-		Cercania_sonido.play()
+	if body is Jugador and timer_ruidos <= 0:
+		audio_alien_cerca.play()
+		timer_ruidos = 10.0
 
-
-func _on_area_ruido_ene_body_exited(body):
-	if body is Jugador:
-		Cercania_sonido.stop()
 
 
 # -------------------------
@@ -175,8 +188,8 @@ func _on_area_ruido_ene_body_exited(body):
 
 func _on_ataque_area_body_entered(body):
 	if body is Jugador:
+		audio_alien_ataque.play()
 		colision_jugador = true
-
 		sprite_enemigo.play("Ataque")
 
 		# Resta la primera vida inmediatamente
@@ -188,6 +201,7 @@ func _on_ataque_area_body_entered(body):
 
 func _on_ataque_area_body_exited(body):
 	if body is Jugador:
+		audio_alien_ataque.stop()
 		colision_jugador = false
 		timer_ataque.stop()
 
@@ -196,3 +210,9 @@ func _on_timer_ataque_timeout():
 	if colision_jugador == true:
 		Globales.vidas -= 1
 		timer_ataque.start()
+
+
+func _on_area_ruido_ene_lejos_body_entered(body):
+	if body is Jugador and timer_ruidos <= 0:
+		audio_alien_lejos.play()
+		timer_ruidos = 10.0

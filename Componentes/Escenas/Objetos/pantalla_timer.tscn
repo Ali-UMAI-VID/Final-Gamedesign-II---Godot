@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://eralv4tmjkp1" path="res://Componentes/Assets/Interfaz/Tipografía/silkscreen/slkscr.ttf" id="8_jexlb"]
 [ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="8_wgbwv"]
 [ext_resource type="Texture2D" uid="uid://d0tpwwsi3kif4" path="res://Componentes/Assets/Tileset/Icono peligro.png" id="9_jexlb"]
+[ext_resource type="AudioStream" uid="uid://ba28bggny0ilr" path="res://Componentes/Sonidos/Mapa/Botón.mp3" id="10_2ir54"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cr64t"]
 atlas = ExtResource("1_kumpk")
@@ -3821,6 +3822,9 @@ texture = ExtResource("9_jexlb")
 
 [node name="AnimacionPeligro" type="AnimationPlayer" parent="." unique_id=329499658]
 libraries/ = SubResource("AnimationLibrary_bw8wl")
+
+[node name="AudioBoton" type="AudioStreamPlayer2D" parent="." unique_id=1010977016]
+stream = ExtResource("10_2ir54")
 
 [connection signal="body_entered" from="AreaTecla" to="." method="_on_area_tecla_body_entered"]
 [connection signal="body_exited" from="AreaTecla" to="." method="_on_area_tecla_body_exited"]

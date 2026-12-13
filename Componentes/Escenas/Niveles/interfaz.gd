@@ -7,8 +7,10 @@ extends CanvasLayer
 @onready var salir = $Salir
 @onready var animacion_misiones = $AnimacionMisiones
 @onready var interfaz = $"."
+@onready var audio_mapa = $AudioMapa
 
-var esperando_cierre = false
+var esperando_cierre: bool = false
+
 
 func _physics_process(_delta):
 	if Globales.nivel_terminado == true:
@@ -32,20 +34,17 @@ func _physics_process(_delta):
 		salir.visible = true
 
 
-	if Globales.mostrando_mapa == true:
+	if Globales.mostrando_mapa:
 		mapa.modulate.a = 1.0
 		Globales.puede_moverse = false
-
-		if esperando_cierre == false:
-			esperando_cierre = true	
-			await get_tree().create_timer(0.5).timeout
-
-		if esperando_cierre == true and Input.is_action_just_pressed("Accion"):
-			Globales.mostrando_mapa = false
-			Globales.puede_moverse = true
-			print("true por cerrar el mapa")
-			esperando_cierre = false
-
 	else:
 		mapa.modulate.a = 0.0
-		esperando_cierre = false
+	
+func _input(event):
+	if Globales.mostrando_mapa:
+		if event.is_action_pressed("Accion") and not event.is_echo():
+			audio_mapa.play()
+			Globales.mostrando_mapa = false
+			Globales.puede_moverse = true
+			mapa.modulate.a = 0.0
+			get_viewport().set_input_as_handled()
