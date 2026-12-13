@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bkhjtex27cpn5" path="res://Componentes/Escenas/Objetos/puerta.gd" id="1_htdrr"]
 [ext_resource type="Texture2D" uid="uid://phebm46pqjli" path="res://Componentes/Assets/Tileset/tileset_sf.png" id="1_jgcpp"]
+[ext_resource type="AudioStream" uid="uid://dlxpftwj7tbv2" path="res://Componentes/Sonidos/Mapa/Puerta-abriendose-1.mp3" id="2_ewjd0"]
+[ext_resource type="AudioStream" uid="uid://b8g0amaijrilh" path="res://Componentes/Sonidos/Mapa/Puerta-abriendose-2.mp3" id="3_fgdyl"]
 [ext_resource type="Texture2D" uid="uid://dx1002absq5qy" path="res://Componentes/Sprites/Niveles/tileset_sf.png" id="3_i1sii"]
 [ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="3_kyf8s"]
 
@@ -78,6 +80,16 @@ size = Vector2(42, 36)
 
 [node name="Puerta" type="Node2D" unique_id=955270994]
 script = ExtResource("1_htdrr")
+
+[node name="SonidoPuertaEntrada" type="AudioStreamPlayer2D" parent="." unique_id=2063789589]
+stream = ExtResource("2_ewjd0")
+volume_db = 13.846
+pitch_scale = 2.25
+
+[node name="SonidoPuertaSalida" type="AudioStreamPlayer2D" parent="." unique_id=712015315]
+stream = ExtResource("3_fgdyl")
+volume_db = 13.846
+pitch_scale = 2.25
 
 [node name="AnimacionPuerta" type="AnimatedSprite2D" parent="." unique_id=271768669]
 sprite_frames = SubResource("SpriteFrames_vq16u")

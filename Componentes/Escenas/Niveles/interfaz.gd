@@ -6,10 +6,14 @@ extends CanvasLayer
 @onready var autodestruccion = $Autodestruccion
 @onready var salir = $Salir
 @onready var animacion_misiones = $AnimacionMisiones
+@onready var interfaz = $"."
 
 var esperando_cierre = false
 
 func _physics_process(_delta):
+	if Globales.nivel_terminado == true:
+		interfaz.visible = false
+	
 	mapa.frame = Globales.frame_pantalla
 	if Globales.tarjetas < 3 and Globales.timer == 60:
 		tarjetas.text = ". Recolectar " + str(Globales.tarjetas) + "/3 tarjetas para

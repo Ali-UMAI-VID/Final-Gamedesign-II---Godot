@@ -2,8 +2,13 @@ extends Area2D
 
 var jugador_dentro: bool = false
 @onready var tecla_e = $TeclaE
+@onready var luz_oxigeno = $LuzOxigeno
 
 func _physics_process(delta):
+	if Globales.nivel_terminado == true:
+		luz_oxigeno.visible = false
+	
+	
 	if Globales.gana_oxigeno == false:
 		if Globales.esta_corriendo == false:
 			Globales.oxigeno -= 0.4 * delta

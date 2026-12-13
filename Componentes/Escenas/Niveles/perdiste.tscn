@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://nrf15adwm1dk" path="res://Componentes/Assets/Interfaz/Pantallas/Derrota Oxigeno.png" id="1_2rbkh"]
 [ext_resource type="Script" uid="uid://c6ik65kbw0na0" path="res://Componentes/Escenas/Niveles/perdiste.gd" id="1_jycoe"]
 [ext_resource type="Texture2D" uid="uid://cftan15b384tc" path="res://Componentes/Assets/Interfaz/Pantallas/Derrota alien 3.png" id="2_jycoe"]
+[ext_resource type="AudioStream" uid="uid://dfxhqvfyp73mc" path="res://Componentes/Sonidos/Jugador/Muerte-1.mp3" id="2_lntoh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vq16u"]
 animations = [{
@@ -26,6 +27,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jycoe")
+
+[node name="SonidoPerdiste" type="AudioStreamPlayer2D" parent="." unique_id=1499653782]
+stream = ExtResource("2_lntoh")
+autoplay = true
 
 [node name="Tipo_muerte" type="AnimatedSprite2D" parent="." unique_id=1437857698]
 sprite_frames = SubResource("SpriteFrames_vq16u")

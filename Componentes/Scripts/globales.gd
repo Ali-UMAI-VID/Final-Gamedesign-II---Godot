@@ -15,3 +15,5 @@ var timer: float = 60
 var ene_sigue_a: int = 0
 var ene_persigue: bool = false
 var tarjetas: int  = 3
+
+var nivel_terminado: bool = false

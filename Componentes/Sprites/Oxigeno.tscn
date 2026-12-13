@@ -25,7 +25,7 @@ texture = ExtResource("2_qpmj1")
 scale = Vector2(0.28, 0.28)
 shape = SubResource("CapsuleShape2D_vq16u")
 
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1783676873]
+[node name="LuzOxigeno" type="PointLight2D" parent="." unique_id=1783676873]
 position = Vector2(-1.9073486e-06, 0)
 scale = Vector2(0.7859932, 0.77351713)
 color = Color(0.39607844, 0.76862746, 0.84313726, 1)

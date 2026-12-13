@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://yk1epe4khvu6" path="res://Componentes/Assets/Tileset/Luz.png" id="10_vpom5"]
 [ext_resource type="AudioStream" uid="uid://dl8mpnhecani1" path="res://Componentes/Sonidos/Jugador/Falta_Oxigeno.mp3" id="11_ki2wb"]
 [ext_resource type="AudioStream" uid="uid://cnylks1tawtle" path="res://Componentes/Sonidos/Jugador/correr2.mp3" id="12_0syvm"]
+[ext_resource type="AudioStream" uid="uid://bkjrabwxu6w2x" path="res://Componentes/Sonidos/Jugador/Caminando-1.mp3" id="12_1aopq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ge8f"]
 atlas = ExtResource("3_ki2wb")
@@ -155,17 +156,20 @@ script = ExtResource("5_oec6u")
 position = Vector2(0, 0.5927794)
 shape = SubResource("RectangleShape2D_vpy8e")
 
-[node name="Poco_Oxigeno" type="AudioStreamPlayer2D" parent="." unique_id=2102237992]
+[node name="AudioPocoOxigeno" type="AudioStreamPlayer2D" parent="." unique_id=2102237992]
 stream = ExtResource("11_ki2wb")
-volume_db = 0.923
+volume_db = 24.0
+pitch_scale = 1.5
 bus = &"Efectos"
 parameters/looping = true
 
-[node name="Corriendo" type="AudioStreamPlayer2D" parent="." unique_id=1336793118]
+[node name="AudioCorriendo" type="AudioStreamPlayer2D" parent="." unique_id=1336793118]
 stream = ExtResource("12_0syvm")
-volume_db = -17.846
 pitch_scale = 0.86
 parameters/looping = true
+
+[node name="AudioPasos" type="AudioStreamPlayer2D" parent="." unique_id=1773034970]
+stream = ExtResource("12_1aopq")
 
 [connection signal="area_entered" from="AreaJugador" to="MaquinaEstado/Estado_Caminar" method="_on_area_jugador_area_entered"]
 [connection signal="area_exited" from="AreaJugador" to="MaquinaEstado/Estado_Oxigeno" method="_on_area_jugador_area_exited"]
